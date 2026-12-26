@@ -12,7 +12,7 @@ from udg_catalogue.postprocess import build_catalogue_chain, build_sorted_catalo
 from udg_catalogue.provenance import capture
 
 STAMP = ExtractionStamp(model="m", prompt_hash="hash", schema_hash="", extractor_version="v")
-TEXT = "A has radius 3100 pc."
+TEXT = "A is a UDG. A has radius 3100 pc."
 
 
 def extract(quote=TEXT, original="3100", number=3.1):
@@ -110,6 +110,7 @@ def test_from_extraction_to_sidecar(catalogue_config):
                 "galaxies": [
                     {
                         "galaxy_name": "A",
+                        "eligibility": {"status": "udg", "quote": "A is a UDG."},
                         "effective_radius_kpc": 3.1,
                         "evidence": {
                             "effective_radius_kpc": {

@@ -29,6 +29,7 @@ UNITS = {
     "dark_matter_fraction": "1",
 }
 DIMENSIONS = {"Mpc": (("L", 1),), "kpc": (("L", 1),), "M_sun": (("M", 1),)}
+ORIGINS = ("observed", "assumed", "fitted", "derived")
 ROW_ID = "_raw_row"
 
 
@@ -41,12 +42,16 @@ def capture(entity: dict, record_id: str, text: str, stamp: ExtractionStamp, tex
         if entity.get(field) is None:
             continue
         item = evidence.get(field)
-        entry = fields[field] = {"status": "missing"}
+        entry = fields[field] = {"status": "missing", "origin": "unknown"}
         if not isinstance(item, dict):
             continue
         details = {
             key: str(item.get(key) or "").strip() for key in ("quote", "original", "unit", "conversion", "location")
         }
+        origin = item.get("origin")
+        entry["origin"] = origin if origin in ORIGINS else "unknown"
+        for key in ("method", "band", "aperture", "uncertainty"):
+            entry[key] = str(item.get(key) or "").strip()
         entry.update(details)
         quote = details["quote"]
         start = text.find(quote)
@@ -69,7 +74,9 @@ def capture(entity: dict, record_id: str, text: str, stamp: ExtractionStamp, tex
         except (ValueError, TypeError):
             continue
         span = EvidenceSpan(record_id=record_id, start=start, end=start + len(quote), quote=quote)
-        context = ClaimContext()
+        context = ClaimContext.from_mapping({
+            key: entry[key] for key in ("origin", "method", "band", "aperture") if entry[key]
+        })
         normalized = CanonicalValue(
             value=value,
             unit=UNITS[field],
@@ -100,6 +107,7 @@ def capture(entity: dict, record_id: str, text: str, stamp: ExtractionStamp, tex
             quantity=quantity,
             span=span,
             stamp=stamp,
+            context=context,
         )
         entry.update(status="located", claim=claim.to_row())
     return {**entity, "_provenance": {"text_hash": text_hash, "stamp": stamp.to_dict(), "fields": fields}}
@@ -149,6 +157,8 @@ class TracedMerge(Processor):
                             "value": source[field],
                             "unit": UNITS[field],
                             "selected": selected,
+                            "origin": evidence.get("origin", "unknown"),
+                            "eligibility": extra.get("eligibility"),
                             "raw_row": i + 1,
                             "source_name": source[KEY_COLUMN],
                             "record_id": str(source["_record_id"]) if pd.notna(source["_record_id"]) else None,
@@ -158,6 +168,12 @@ class TracedMerge(Processor):
                             "galaxy_quote": extra.get("quote"),
                         }
                     )
+            for field in fields:
+                alternatives = [item for item in candidates if item["field"] == field]
+                distinct = len({item["value"] for item in alternatives})
+                for item in alternatives:
+                    item["candidate_count"] = len(alternatives)
+                    item["value_disagreement"] = distinct > 1
         return merged
 
     def write(self, catalogue: pd.DataFrame, path: Path) -> None:

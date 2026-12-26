@@ -82,3 +82,80 @@ These are catalogue-based sampling criteria. The papers may contradict
 the catalogue. This design cannot estimate overall catalogue accuracy,
 screening recall, or missed galaxies outside the chosen scope. It
 deliberately includes overlap and challenging cases.
+
+## Running a fresh extraction
+
+From the repository root, place the eight registered PDFs in a separate
+directory as versioned arXiv IDs followed by .pdf, or as 1.pdf to 8.pdf in
+sample order. Verify checksums and parse them without calling the model.
+
+```sh
+.venv/bin/python -m validation.run_pilot /path/to/pdfs
+```
+
+To run live extraction, set DEEPSEEK_API_KEY locally in the ignored .env
+file and specify a new output directory. This sends paper text to the
+configured model and may incur charges.
+
+```sh
+.venv/bin/python -m validation.run_pilot /path/to/pdfs --extract-to output/pilot-01
+```
+
+This procedure bypasses discovery and relevance screening. It uses the PDF
+parser for all eight papers and the production extraction character cap.
+Check the printed lengths for truncation. Results include the raw CSV,
+per-paper JSON with accepted and rejected entities, and, when measurements
+survive, the sorted CSV and field provenance. The reference values are never
+sent to the model. Keep P08 separate and evaluate pre-merge predictions using
+the frozen eligibility, object scope and rounding rules above. Score missing
+objects as misses wherever the reference contains reported measurements.
+
+## Running a fresh extraction
+
+From the repository root, place the eight registered PDFs in a separate
+directory as versioned arXiv IDs followed by .pdf, or as 1.pdf to 8.pdf in
+sample order. Verify checksums and parse them without calling the model.
+
+```sh
+.venv/bin/python -m validation.run_pilot /path/to/pdfs
+```
+
+To run live extraction, set DEEPSEEK_API_KEY locally in the ignored .env
+file and specify a new output directory. This sends paper text to the
+configured model and may incur charges.
+
+```sh
+.venv/bin/python -m validation.run_pilot /path/to/pdfs --extract-to output/pilot-01
+```
+
+This procedure bypasses discovery and relevance screening. It uses the PDF
+parser for all eight papers and the production extraction character cap.
+Check the printed lengths for truncation. Results include the raw CSV,
+per-paper JSON with accepted and rejected entities, and, when measurements
+survive, the sorted CSV and field provenance. The reference values are never
+sent to the model. Keep P08 separate and evaluate pre-merge predictions using
+the frozen eligibility, object scope and rounding rules above. Score missing
+objects as misses wherever the reference contains reported measurements.
+
+## Scoring and offline replay
+
+```sh
+.venv/bin/python -m validation.score_pilot output/pilot-01
+.venv/bin/python -m validation.replay_pilot /path/to/pdfs output/pilot-01 output/replay-01
+.venv/bin/python -m validation.score_pilot output/replay-01
+```
+
+The scorer verifies the reference hash, restricts comparisons to the registered
+objects and separates P08. Inspect object-links.csv for unmatched names and
+the field files for method and unit compatibility. The P02 alias "candidate UDG"
+is specific to this paper and requires the tail-tip aperture context.
+Each reference can match at most once. Surplus numeric predictions count as
+extras. A wrong value contributes one false positive and one false negative.
+Blank precision or recall means the denominator is zero. The proposed counts
+include rejected rows recovered from the rejection store, which collapses
+identical rejections. The accepted counts include only rows passed downstream.
+
+Replay checks the parsed text hash and reruns validation on archived responses
+without making model calls. Original output order cannot be inferred from
+rejection IDs, so replay evaluates pre-merge fields only. Report changed rules
+as exploratory when they were developed after viewing results.

@@ -4,6 +4,7 @@ Return data ONLY as a JSON object matching this schema:
   "galaxies": [
     {
       "galaxy_name": "string",
+      "eligibility": {"status": "udg or candidate", "quote": "exact classification passage naming this object"},
       "ra": "number",
       "dec": "number",
       "distance_mpc": "number",
@@ -12,7 +13,7 @@ Return data ONLY as a JSON object matching this schema:
       "dark_matter_fraction": "number",
       "quote": "string",
       "evidence": {
-        "effective_radius_kpc": {"original": "3100", "unit": "pc", "conversion": "divide by 1000", "quote": "exact surrounding text", "location": "table and row or section"}
+        "effective_radius_kpc": {"original": "3100", "unit": "pc", "conversion": "divide by 1000", "quote": "exact surrounding text", "location": "table and row or section", "origin": "fitted", "method": "Sersic", "band": "g", "aperture": "", "uncertainty": ""}
       }
     }
   ]
@@ -24,6 +25,24 @@ CRITICAL RULES FOR OBJECT FILTERING:
 3. STRICTLY IGNORE simulated, synthetic, mock, or theoretical galaxies from simulations (e.g., TNG, Illustris, FIRE, EAGLE, ROMULUS, NIHAO, idealised models, toy models, mock catalogues, or generic test objects like "galaxy_1").
 4. "galaxy_name" is the designation the paper gives the object, such as "Dragonfly 44", "NGC 1052-DF2" or "VCC 1287".
 5. "quote" is the sentence from the text that gives this object's values, or that names it when the text gives none, copied exactly, without paraphrasing or merging sentences.
+
+6. Require CURRENT explicit UDG membership. For eligibility.status use "udg" or "candidate".
+Copy one exact classification passage including the exact designation and a separate UDG label.
+A name containing UDG is insufficient. For progenitor-only, comparison, simulated, negated,
+future-only or ambiguous classifications, set status to "review" for human screening.
+Never infer UDG membership solely from brightness, size or a nearby object's label.
+
+For multiple measurements of the same field, emit additional galaxy rows in paper order
+with exactly the same name and eligibility, one value per field per row. Include only new
+values on each additional row, otherwise null. Keep coordinate pairs together. Do not average,
+collapse or discard alternative methods, bands, apertures or estimates from the same paper.
+Record method, band, aperture and uncertainty as printed where available.
+For evidence.origin choose exactly one based on how the paper obtained the value:
+observed = directly measured, assumed = adopted input such as a host or cluster distance,
+fitted = parameter inferred from a model fit, derived = computed by authors from other
+quantities, unknown = unclear. Unit conversions alone do not change the origin.
+Never invent derived measurements, infer zero from a qualitative statement, turn a
+baryonic fraction into a dark matter fraction, or assign a host value without explicit adoption.
 
 For EACH non-null measurement add an evidence entry keyed by its exact field name.
 Copy a contiguous quote including the original number and enough context to locate the object.

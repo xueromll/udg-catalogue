@@ -36,8 +36,9 @@ from udg_catalogue.literature import PaperLibrary, build_chunker, open_paper_lib
 from udg_catalogue.progress import LoggingExtractor, LoggingParser, LoggingRelevanceFilter, PipelineEventLogger
 from udg_catalogue.prompts import EXTRACTION_PROMPT, RELEVANCE_PROMPT
 from udg_catalogue.provenance import capture
-from udg_catalogue.validation import build_galaxy_validator
+from udg_catalogue.validation import ExtractionValidator
 
+EXTRACTION_MAX_CHARS = 120_000
 EXTRACTION_RESULT_KEY = "galaxies"
 PipelineBuilder = Callable[..., AsyncETLPipeline[Any]]
 
@@ -66,7 +67,7 @@ class UnindexedRelevanceFilter(AsyncRelevanceFilter):
 
 
 def build_catalogue_exporter(config: CatalogueConfig) -> AsyncCsvExporter:
-    """Write the raw catalogue: one row per galaxy a paper reports, tagged with the paper's arXiv id."""
+    """Write the raw catalogue: one row per set of measurements, tagged with the paper's arXiv id."""
     return AsyncCsvExporter(config.paths.raw_catalogue, [KEY_COLUMN, *MEASUREMENT_FIELDS])
 
 
@@ -84,31 +85,45 @@ def build_llm_client(config: CatalogueConfig) -> AsyncLLMClient:
     return AsyncOpenAICompatibleClient.from_config(config.llm)
 
 
-class GalaxyExtractor(AsyncLLMEntityExtractor[dict[str, Any]]):
+class GalaxyExtractor(AsyncEntityExtractor[dict[str, Any]]):
+    """Use a request-local text and validator even during concurrent ingestion."""
+
+    def __init__(self, client: AsyncLLMClient, timeout: int, rejections: AsyncRejectionStore | None):
+        self.client = client
+        self.timeout = timeout
+        self.rejections = rejections
+
+    async def extract(self, text: str | bytes) -> Sequence[dict[str, Any]]:
+        return await self.extract_record(RawRecord(record_id="", title="", abstract=""), text)
+
     async def extract_record(self, record: RawRecord, text: str | bytes) -> Sequence[dict[str, Any]]:
-        entities = await super().extract_record(record, text)
+        validator = ExtractionValidator()
+        extractor = AsyncLLMEntityExtractor(
+            self.client,
+            EXTRACTION_PROMPT,
+            result_key=EXTRACTION_RESULT_KEY,
+            max_chars=EXTRACTION_MAX_CHARS,
+            timeout=self.timeout,
+            validator=validator,
+            rejections=self.rejections,
+            label_field=KEY_COLUMN,
+        )
+        prepared = await asyncio.to_thread(extractor.prepare, text)
+        await asyncio.to_thread(validator.set_source, prepared)
+        entities = await extractor.extract_record(record, text)
         if not entities:
             return []
-        prepared = await asyncio.to_thread(self.prepare, text)
         digest = content_hash(prepared)
-        return [capture(entity, record.record_id, prepared, self.stamp, digest) for entity in entities]
+        return [capture(entity, record.record_id, prepared, extractor.stamp, digest) for entity in entities]
 
 
 def build_entity_extractor(
     config: CatalogueConfig,
     llm_client: AsyncLLMClient,
     rejections: AsyncRejectionStore | None = None,
-) -> AsyncLLMEntityExtractor[dict[str, Any]]:
-    """Extract galaxies and apply the catalogue rules; each rejected galaxy is logged with its reasons and kept."""
-    return GalaxyExtractor(
-        llm_client,
-        EXTRACTION_PROMPT,
-        result_key=EXTRACTION_RESULT_KEY,
-        timeout=config.llm.timeout,
-        validator=build_galaxy_validator(),
-        rejections=rejections,
-        label_field=KEY_COLUMN,
-    )
+) -> GalaxyExtractor:
+    """Extract current UDGs and candidates and keep rejected records for review."""
+    return GalaxyExtractor(llm_client, config.llm.timeout, rejections)
 
 
 def build_relevance_filter(

@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the original byte hash of the frozen validation reference.
+validation/pilot-review/frozen.csv -text

@@ -59,7 +59,7 @@ LISTING = b"""<?xml version="1.0" encoding="UTF-8"?>
   </entry>
 </feed>"""
 EMPTY_LISTING = b'<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"></feed>'
-LATEX_SOURCE = rb"\documentclass{article}\begin{document}Dragonfly 44 has an effective radius of 4.6 kpc.\end{document}"
+LATEX_SOURCE = rb"\documentclass{article}\begin{document}Dragonfly 44 is a UDG. Dragonfly 44 has an effective radius of 4.6 kpc.\end{document}"
 EXTRACTED_GALAXIES = [
     {
         "galaxy_name": "Dragonfly 44",
@@ -84,7 +84,8 @@ class ScriptedLLMClient(AsyncLLMClient):
         self.calls.append((system_prompt, user_content))
         if system_prompt == RELEVANCE_PROMPT:
             return {"relevant": "TNG50" not in user_content}
-        return {EXTRACTION_RESULT_KEY: EXTRACTED_GALAXIES}
+        eligibility = {"status": "udg", "quote": "Dragonfly 44 is a UDG."}
+        return {EXTRACTION_RESULT_KEY: [dict(EXTRACTED_GALAXIES[0], eligibility=eligibility), EXTRACTED_GALAXIES[1]]}
 
     async def aclose(self):
         self.closed = True

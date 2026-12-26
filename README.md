@@ -37,7 +37,7 @@ The pipeline runs on [sci-etl-core](https://github.com/xueromll/sci-etl-core), w
 
 **For research**
 
-- **Provenance per paper.** The raw catalogue has one row per galaxy per paper, tagged with the paper's arXiv id. In the sorted catalogue, each galaxy lists every paper it was merged from.
+- **Provenance per paper.** The raw catalogue has one row per measurement set per galaxy per paper, tagged with the paper's arXiv id. In the sorted catalogue, each galaxy lists every paper it was merged from.
 - **Cross-identification.** Names are normalized and matched across aliases such as `Yagi276 (DF28)`. Records within 3″ are merged with astropy, including groups of three or more. Rows that share a field-local name such as `UDG 5` but lie in different fields stay separate.
 - **Observational selection.** An embedding prescreen and then an LLM read each title and abstract. A paper is kept only when it measures specific observed UDGs, so simulations such as IllustrisTNG or FIRE, model fits to published values, and passing mentions are left out.
 - **Physical validation.** Every extracted galaxy must pass validation rules before it is stored. Out-of-range values are rejected, never clipped, and each rejection is kept in a review store with the rule it broke.
@@ -141,7 +141,7 @@ Pick the path that fits what you want to do:
 
 ### Raw catalogue
 
-`data/udg_database.csv` has one row per galaxy per paper: `record_id` (the arXiv id), `galaxy_name`, the six measurements as the model returned them, and `extra`, a JSON object holding any other fields the model returned, such as the `quote` it gave for the galaxy. It is not committed; `data/run_manifest.json` records its row count and SHA-256. When papers disagree, the raw catalogue keeps every paper's value.
+`data/udg_database.csv` has one row per measurement set per galaxy per paper: `record_id` (the arXiv id), `galaxy_name`, the six measurements as the model returned them, and `extra`, a JSON object holding any other fields the model returned, such as the `quote` it gave for the galaxy. It is not committed; `data/run_manifest.json` records its row count and SHA-256. When papers disagree, the raw catalogue keeps every paper's value.
 
 ## How It Works
 
@@ -497,7 +497,7 @@ udg-catalogue/
 |---|---|---|
 | `data/udg_database_sorted.csv` | yes | Released catalogue |
 | `data/run_manifest.json` | yes | sci-etl-core and catalogue versions, model, base URL, prompt hashes, query, processed arXiv ids, and row counts and SHA-256 of both catalogues |
-| `data/udg_database.csv` | no | Raw extractions, one row per galaxy per paper, input to post-processing |
+| `data/udg_database.csv` | no | Raw extractions, one row per measurement set per galaxy per paper, input to post-processing |
 | `data/rejected_galaxies.db` | no | Rejected galaxies with their rule codes, for review |
 | `data/processed_arxiv_ids.txt`, `data/pipeline_meta.json` | no | Resumable pipeline state |
 | `data/paper_index.db`, `data/paper_memory.db` | no | Paper memory: keyword index and passage embeddings |
@@ -598,6 +598,41 @@ Maintained by **Lan**
 GitHub: [xueromll](https://github.com/xueromll)
 
 Email: [lanhua1122333@gmail.com](mailto:lanhua1122333@gmail.com)
+
+## Eligibility and alternative estimates
+
+For new extractions the paper must describe the named object as a current UDG
+or a candidate. Supply a verbatim classification quote in one sentence with
+the designation and a separate UDG label. The validator ignores whitespace and checks the surrounding
+sentence for conflicting language, including future evolution, comparisons
+and negation. Missing, uncertain and unsupported classifications go to the
+rejection store. Review a rejected classification against the original paper.
+This conservative text check can miss classifications spread over prose and
+tables, and a name near a label does not prove membership. Older rows remain
+unchanged until re-extracted.
+
+The model assigns an origin to each field based on the source paper.
+
+| Origin | Interpretation |
+|---|---|
+| observed | Direct measurement |
+| assumed | An adopted input, such as a cluster distance |
+| fitted | An estimated model parameter |
+| derived | A quantity calculated by the authors |
+| unknown | Missing, unsupported or unclear label |
+
+Changing units preserves the origin. A qualitative claim of dark matter
+deficiency supplies no numerical fraction. Origin labels describe what the
+model read and require independent verification.
+
+For competing estimates within a paper, emit one additional galaxy row per
+measurement set with the same designation and eligibility evidence. Keep
+coordinate pairs together and leave unrepeated fields null. The sidecar
+preserves each estimate, its method, band, aperture, uncertainty and source.
+Each field carries a candidate count and a flag for unequal numeric values.
+Equal numbers with different methods survive separately. Differences do
+not imply statistical disagreement. The CSV still uses the first nonempty
+value, regardless of origin. Inspect all candidates before scientific use.
 
 ## Tracing a measurement
 

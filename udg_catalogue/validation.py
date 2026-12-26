@@ -5,11 +5,13 @@ import re
 from collections.abc import Iterable, Mapping
 from typing import Any
 
+from sci_etl_core.claims import sentence_bounds
 from sci_etl_core.processors import KeywordExclusionValidator, RecordValidator, ValidationResult, Violation
 
 from udg_catalogue.config import (
     KEY_COLUMN,
     MEASUREMENT_RANGES,
+    MEASUREMENT_FIELDS,
     PHYSICAL_FIELDS,
     POSITION_FIELDS,
     STRICTLY_POSITIVE_FIELDS,
@@ -131,3 +133,68 @@ class GalaxyValidator(RecordValidator):
 
 def build_galaxy_validator() -> GalaxyValidator:
     return GalaxyValidator()
+
+
+_UDG = re.compile(r"\b(?:udgs?|ultra[\s-]*diffuse galax(?:y|ies))\b", re.I)
+_DISQUALIFY = re.compile(
+    r"\b(?:progenitors?|precursors?|future|descendants?|simulated|synthetic|mock|"
+    r"comparison|control|become|becomes|becoming|evolve[sd]?|evolving|will|never|"
+    r"not|neither|non[- ]?udgs?|excluded|misclassified|unlikely)\b",
+    re.I,
+)
+
+
+def _designation(name: str) -> re.Pattern[str]:
+    """Recognize an explicitly shared catalogue prefix in a pair such as NGC 1052-DF2 and DF4."""
+    literal = re.escape(name)
+    pair = re.fullmatch(r"(.+?\d+)[-–]([A-Za-z]+)(\d+)", name)
+    if pair:
+        prefix, series, number = map(re.escape, pair.groups())
+        shared = rf"{prefix}[-–]{series}\d+\s+(?:and|&)\s+[-–]?{series}{number}"
+        literal = rf"(?:{literal}|{shared})"
+    return re.compile(r"(?<!\w)" + literal + r"(?!\w)", re.I)
+
+
+class ExtractionValidator(GalaxyValidator):
+    """Screen new extractions against the exact text sent to the model.
+
+    Each request owns its validator. Historical rows still use GalaxyValidator.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.sentences: list[tuple[str, str]] = []
+
+    def set_source(self, text: str) -> None:
+        self.sentences = [
+            (text[start:end], "".join(text[start:end].split())) for start, end in sentence_bounds(text)
+        ]
+
+    def validate(self, record: dict[str, Any]) -> ValidationResult:
+        result = super().validate(record)
+        if not result.ok:
+            return result
+        for field in MEASUREMENT_FIELDS:
+            value = record.get(field)
+            if value is not None and (type(value) not in (int, float) or not math.isfinite(value)):
+                return _violation("invalid-number", field, "expected a finite JSON number")
+        eligibility = record.get("eligibility")
+        if not isinstance(eligibility, dict) or eligibility.get("status") not in ("udg", "candidate"):
+            return _violation("eligibility-review", "eligibility", "no explicit current UDG classification")
+        quote = eligibility.get("quote")
+        # Check the entire source sentence. A clipped quote can hide a negation or "progenitor".
+        compact = "".join(quote.split()) if isinstance(quote, str) else ""
+        matches = [part for part, joined in self.sentences if compact and compact in joined]
+        if not matches:
+            return _violation("eligibility-unlocated", "eligibility", "classification quote missing from input")
+        name = str(record[KEY_COLUMN]).strip()
+        designation = _designation(name)
+        if (
+            len(re.split(r"(?<=[.!?])\s+", quote)) != 1
+            or not designation.search(quote)
+            or not _UDG.search(designation.sub(" ", quote))
+            or _DISQUALIFY.search(quote)
+            or any(_DISQUALIFY.search(part) for part in matches)
+        ):
+            return _violation("eligibility-review", "eligibility", "check classification, object or epoch")
+        return result
