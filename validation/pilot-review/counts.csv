@@ -1,0 +1,7 @@
+field,reported,absent,limit,ambiguous,unresolved,within_rounding,differs,extraction_precision,extraction_recall,reason
+ra,4,10,0,0,4,4,0,NA,NA,Pre-merge predictions unavailable
+dec,4,10,0,0,4,4,0,NA,NA,Pre-merge predictions unavailable
+distance_mpc,13,0,0,5,0,12,1,NA,NA,Pre-merge predictions unavailable
+effective_radius_kpc,2,3,12,1,0,2,0,NA,NA,Pre-merge predictions unavailable
+stellar_mass_solar,3,13,0,2,0,3,0,NA,NA,Pre-merge predictions unavailable
+dark_matter_fraction,0,17,0,1,0,0,0,NA,NA,Pre-merge predictions unavailable

@@ -1,0 +1,127 @@
+paper,slot,galaxy_name,field,status,normalized,lower,upper,catalogue_name,papers,merged_value,numeric_check
+P01,P01-1,NGC150-UDG1,ra,absent,,,,NGC150-UDG1,1,,both blank
+P01,P01-1,NGC150-UDG1,dec,absent,,,,NGC150-UDG1,1,,both blank
+P01,P01-1,NGC150-UDG1,distance_mpc,reported,20.9,20.85,20.95,NGC150-UDG1,1,20.9,within rounding
+P01,P01-1,NGC150-UDG1,effective_radius_kpc,ambiguous,,,,NGC150-UDG1,1,3.9,ambiguous
+P01,P01-1,NGC150-UDG1,stellar_mass_solar,absent,,,,NGC150-UDG1,1,,both blank
+P01,P01-1,NGC150-UDG1,dark_matter_fraction,absent,,,,NGC150-UDG1,1,,both blank
+P02,P02-1,NGC 3785 tail-tip candidate,ra,absent,,,,Candidate UDG at the tip of the NGC 3785 tail,1,,both blank
+P02,P02-1,NGC 3785 tail-tip candidate,dec,absent,,,,Candidate UDG at the tip of the NGC 3785 tail,1,,both blank
+P02,P02-1,NGC 3785 tail-tip candidate,distance_mpc,ambiguous,,,,Candidate UDG at the tip of the NGC 3785 tail,1,131.8,ambiguous
+P02,P02-1,NGC 3785 tail-tip candidate,effective_radius_kpc,absent,,,,Candidate UDG at the tip of the NGC 3785 tail,1,,both blank
+P02,P02-1,NGC 3785 tail-tip candidate,stellar_mass_solar,reported,660693448.0075960065096462836,653130552.6474723552553268445,668343917.5686146083625744674,Candidate UDG at the tip of the NGC 3785 tail,1,660693448.0,within rounding
+P02,P02-1,NGC 3785 tail-tip candidate,dark_matter_fraction,absent,,,,Candidate UDG at the tip of the NGC 3785 tail,1,,both blank
+P03,P03-1,AGC 114905,ra,absent,,,,AGC 114905,9,21.3272916667,other source possible
+P03,P03-1,AGC 114905,dec,absent,,,,AGC 114905,9,7.360425,other source possible
+P03,P03-1,AGC 114905,distance_mpc,reported,76,75.5,76.5,AGC 114905,9,68.0,differs
+P03,P03-1,AGC 114905,effective_radius_kpc,limit,,,,AGC 114905,9,2.8,other source possible
+P03,P03-1,AGC 114905,stellar_mass_solar,absent,,,,AGC 114905,9,90000000.0,other source possible
+P03,P03-1,AGC 114905,dark_matter_fraction,absent,,,,AGC 114905,9,,both blank
+P03,P03-2,AGC 122966,ra,absent,,,,AGC 122966,5,32.3708,other source possible
+P03,P03-2,AGC 122966,dec,absent,,,,AGC 122966,5,31.8528,other source possible
+P03,P03-2,AGC 122966,distance_mpc,reported,90,89.5,90.5,AGC 122966,5,90.0,within rounding
+P03,P03-2,AGC 122966,effective_radius_kpc,limit,,,,AGC 122966,5,6.59,other source possible
+P03,P03-2,AGC 122966,stellar_mass_solar,absent,,,,AGC 122966,5,28183829.3,other source possible
+P03,P03-2,AGC 122966,dark_matter_fraction,absent,,,,AGC 122966,5,,both blank
+P03,P03-3,AGC 219533,ra,absent,,,,AGC 219533,6,174.9867,other source possible
+P03,P03-3,AGC 219533,dec,absent,,,,AGC 219533,6,16.7214,other source possible
+P03,P03-3,AGC 219533,distance_mpc,reported,96,95.5,96.5,AGC 219533,6,96.0,within rounding
+P03,P03-3,AGC 219533,effective_radius_kpc,limit,,,,AGC 219533,6,3.75,other source possible
+P03,P03-3,AGC 219533,stellar_mass_solar,absent,,,,AGC 219533,6,66069344.8,other source possible
+P03,P03-3,AGC 219533,dark_matter_fraction,absent,,,,AGC 219533,6,,both blank
+P03,P03-4,AGC 248945,ra,absent,,,,AGC 248945,4,221.7479,other source possible
+P03,P03-4,AGC 248945,dec,absent,,,,AGC 248945,4,13.1697,other source possible
+P03,P03-4,AGC 248945,distance_mpc,reported,84,83.5,84.5,AGC 248945,4,84.0,within rounding
+P03,P03-4,AGC 248945,effective_radius_kpc,limit,,,,AGC 248945,4,3.83,other source possible
+P03,P03-4,AGC 248945,stellar_mass_solar,absent,,,,AGC 248945,4,223872113.9,other source possible
+P03,P03-4,AGC 248945,dark_matter_fraction,absent,,,,AGC 248945,4,,both blank
+P03,P03-5,AGC 334315,ra,absent,,,,AGC 334315,5,350.0492,other source possible
+P03,P03-5,AGC 334315,dec,absent,,,,AGC 334315,5,22.4019,other source possible
+P03,P03-5,AGC 334315,distance_mpc,reported,73,72.5,73.5,AGC 334315,5,73.0,within rounding
+P03,P03-5,AGC 334315,effective_radius_kpc,limit,,,,AGC 334315,5,6.32,other source possible
+P03,P03-5,AGC 334315,stellar_mass_solar,absent,,,,AGC 334315,5,44668359.2,other source possible
+P03,P03-5,AGC 334315,dark_matter_fraction,absent,,,,AGC 334315,5,,both blank
+P03,P03-6,AGC 749290,ra,absent,,,,AGC 749290,4,139.0046,other source possible
+P03,P03-6,AGC 749290,dec,absent,,,,AGC 749290,4,26.6497,other source possible
+P03,P03-6,AGC 749290,distance_mpc,reported,97,96.5,97.5,AGC 749290,4,97.0,within rounding
+P03,P03-6,AGC 749290,effective_radius_kpc,limit,,,,AGC 749290,4,4.0,other source possible
+P03,P03-6,AGC 749290,stellar_mass_solar,absent,,,,AGC 749290,4,128824955.2,other source possible
+P03,P03-6,AGC 749290,dark_matter_fraction,absent,,,,AGC 749290,4,,both blank
+P04,P04-1,EDwC-0854,ra,unresolved,,,,EDwC-0854,1,,unresolved
+P04,P04-1,EDwC-0854,dec,unresolved,,,,EDwC-0854,1,,unresolved
+P04,P04-1,EDwC-0854,distance_mpc,reported,72,71.5,72.5,EDwC-0854,1,72.0,within rounding
+P04,P04-1,EDwC-0854,effective_radius_kpc,limit,,,,EDwC-0854,1,,both blank
+P04,P04-1,EDwC-0854,stellar_mass_solar,absent,,,,EDwC-0854,1,,both blank
+P04,P04-1,EDwC-0854,dark_matter_fraction,absent,,,,EDwC-0854,1,,both blank
+P04,P04-2,EDwC-0468,ra,unresolved,,,,EDwC-0468,1,,unresolved
+P04,P04-2,EDwC-0468,dec,unresolved,,,,EDwC-0468,1,,unresolved
+P04,P04-2,EDwC-0468,distance_mpc,reported,72,71.5,72.5,EDwC-0468,1,72.0,within rounding
+P04,P04-2,EDwC-0468,effective_radius_kpc,limit,,,,EDwC-0468,1,,both blank
+P04,P04-2,EDwC-0468,stellar_mass_solar,absent,,,,EDwC-0468,1,,both blank
+P04,P04-2,EDwC-0468,dark_matter_fraction,absent,,,,EDwC-0468,1,,both blank
+P04,P04-3,EDwC-0165,ra,unresolved,,,,EDwC-0165,1,,unresolved
+P04,P04-3,EDwC-0165,dec,unresolved,,,,EDwC-0165,1,,unresolved
+P04,P04-3,EDwC-0165,distance_mpc,reported,72,71.5,72.5,EDwC-0165,1,72.0,within rounding
+P04,P04-3,EDwC-0165,effective_radius_kpc,limit,,,,EDwC-0165,1,,both blank
+P04,P04-3,EDwC-0165,stellar_mass_solar,absent,,,,EDwC-0165,1,,both blank
+P04,P04-3,EDwC-0165,dark_matter_fraction,absent,,,,EDwC-0165,1,,both blank
+P04,P04-4,EDwC-0997,ra,unresolved,,,,EDwC-0997,1,,unresolved
+P04,P04-4,EDwC-0997,dec,unresolved,,,,EDwC-0997,1,,unresolved
+P04,P04-4,EDwC-0997,distance_mpc,reported,72,71.5,72.5,EDwC-0997,1,72.0,within rounding
+P04,P04-4,EDwC-0997,effective_radius_kpc,limit,,,,EDwC-0997,1,,both blank
+P04,P04-4,EDwC-0997,stellar_mass_solar,absent,,,,EDwC-0997,1,,both blank
+P04,P04-4,EDwC-0997,dark_matter_fraction,absent,,,,EDwC-0997,1,,both blank
+P05,P05-1,NGC1052-DF2,ra,absent,,,,DF2 (RCP 29),42,40.44531,other source possible
+P05,P05-1,NGC1052-DF2,dec,absent,,,,DF2 (RCP 29),42,-8.40297,other source possible
+P05,P05-1,NGC1052-DF2,distance_mpc,ambiguous,,,,DF2 (RCP 29),42,21.7,ambiguous
+P05,P05-1,NGC1052-DF2,effective_radius_kpc,limit,,,,DF2 (RCP 29),42,1.71,other source possible
+P05,P05-1,NGC1052-DF2,stellar_mass_solar,ambiguous,,,,DF2 (RCP 29),42,218776162.0,ambiguous
+P05,P05-1,NGC1052-DF2,dark_matter_fraction,absent,,,,DF2 (RCP 29),42,0.0,other source possible
+P05,P05-2,NGC1052-DF4,ra,absent,,,,DF4 (RCP 12),21,39.81271,eligibility uncertain
+P05,P05-2,NGC1052-DF4,dec,absent,,,,DF4 (RCP 12),21,-8.11597,eligibility uncertain
+P05,P05-2,NGC1052-DF4,distance_mpc,ambiguous,,,,DF4 (RCP 12),21,20.0,eligibility uncertain
+P05,P05-2,NGC1052-DF4,effective_radius_kpc,limit,,,,DF4 (RCP 12),21,1.6,eligibility uncertain
+P05,P05-2,NGC1052-DF4,stellar_mass_solar,ambiguous,,,,DF4 (RCP 12),21,177827941.0,eligibility uncertain
+P05,P05-2,NGC1052-DF4,dark_matter_fraction,absent,,,,DF4 (RCP 12),21,0.0,eligibility uncertain
+P06,P06-1,DF2 (RCP 29),ra,reported,40.44531,40.445305,40.445315,DF2 (RCP 29),42,40.44531,within rounding
+P06,P06-1,DF2 (RCP 29),dec,reported,-8.40297,-8.402975,-8.402965,DF2 (RCP 29),42,-8.40297,within rounding
+P06,P06-1,DF2 (RCP 29),distance_mpc,ambiguous,,,,DF2 (RCP 29),42,21.7,ambiguous
+P06,P06-1,DF2 (RCP 29),effective_radius_kpc,absent,,,,DF2 (RCP 29),42,1.71,other source possible
+P06,P06-1,DF2 (RCP 29),stellar_mass_solar,absent,,,,DF2 (RCP 29),42,218776162.0,other source possible
+P06,P06-1,DF2 (RCP 29),dark_matter_fraction,absent,,,,DF2 (RCP 29),42,0.0,other source possible
+P06,P06-2,DF4 (RCP 12),ra,reported,39.81271,39.812705,39.812715,DF4 (RCP 12),21,39.81271,within rounding
+P06,P06-2,DF4 (RCP 12),dec,reported,-8.11597,-8.115975,-8.115965,DF4 (RCP 12),21,-8.11597,within rounding
+P06,P06-2,DF4 (RCP 12),distance_mpc,ambiguous,,,,DF4 (RCP 12),21,20.0,ambiguous
+P06,P06-2,DF4 (RCP 12),effective_radius_kpc,absent,,,,DF4 (RCP 12),21,1.6,other source possible
+P06,P06-2,DF4 (RCP 12),stellar_mass_solar,absent,,,,DF4 (RCP 12),21,177827941.0,other source possible
+P06,P06-2,DF4 (RCP 12),dark_matter_fraction,absent,,,,DF4 (RCP 12),21,0.0,other source possible
+P07,P07-1,UDG–B1,ra,reported,50.08791666666666666666666666,50.08770833333333333333333332,50.08812500000000000000000000,UDG-B1,3,50.0879166667,within rounding
+P07,P07-1,UDG–B1,dec,reported,-1.170000000000000000000000000,-1.170013888888888888888888889,-1.169986111111111111111111111,UDG-B1,3,-1.17,within rounding
+P07,P07-1,UDG–B1,distance_mpc,reported,88,87.5,88.5,UDG-B1,3,88.0,within rounding
+P07,P07-1,UDG–B1,effective_radius_kpc,reported,3.7,3.65,3.75,UDG-B1,3,3.7,within rounding
+P07,P07-1,UDG–B1,stellar_mass_solar,reported,220000000.0,215000000.00,225000000.00,UDG-B1,3,220000000.0,within rounding
+P07,P07-1,UDG–B1,dark_matter_fraction,ambiguous,,,,UDG-B1,3,,ambiguous
+P07,P07-2,SdI–2,ra,reported,176.1408333333333333333333333,176.1406250000000000000000000,176.1410416666666666666666666,Secco-dI-2,4,176.1408333333,within rounding
+P07,P07-2,SdI–2,dec,reported,-0.8669166666666666666666666667,-0.8669305555555555555555555556,-0.8669027777777777777777777778,Secco-dI-2,4,-0.8669166667,within rounding
+P07,P07-2,SdI–2,distance_mpc,reported,40,39.5,40.5,Secco-dI-2,4,40.0,within rounding
+P07,P07-2,SdI–2,effective_radius_kpc,reported,1.3,1.25,1.35,Secco-dI-2,4,1.3,within rounding
+P07,P07-2,SdI–2,stellar_mass_solar,reported,9000000.00,8500000.000,9500000.000,Secco-dI-2,4,9000000.0,within rounding
+P07,P07-2,SdI–2,dark_matter_fraction,absent,,,,Secco-dI-2,4,0.86,other source possible
+P08,P08-1,GMP 2673,ra,ambiguous,,,,J130026.26+272735.2 (GMP 2673),4,195.10945,diagnostic only
+P08,P08-1,GMP 2673,dec,ambiguous,,,,J130026.26+272735.2 (GMP 2673),4,27.45978,diagnostic only
+P08,P08-1,GMP 2673,distance_mpc,ambiguous,,,,J130026.26+272735.2 (GMP 2673),4,99.0,diagnostic only
+P08,P08-1,GMP 2673,effective_radius_kpc,ambiguous,,,,J130026.26+272735.2 (GMP 2673),4,3.8,diagnostic only
+P08,P08-1,GMP 2673,stellar_mass_solar,ambiguous,,,,J130026.26+272735.2 (GMP 2673),4,156000000.0,diagnostic only
+P08,P08-1,GMP 2673,dark_matter_fraction,ambiguous,,,,J130026.26+272735.2 (GMP 2673),4,0.82,diagnostic only
+P08,P08-2,GMP 2552,ra,out_of_scope,,,,J130038.63+272835.3 (GMP 2552),4,195.16098,diagnostic only
+P08,P08-2,GMP 2552,dec,out_of_scope,,,,J130038.63+272835.3 (GMP 2552),4,27.47647,diagnostic only
+P08,P08-2,GMP 2552,distance_mpc,out_of_scope,,,,J130038.63+272835.3 (GMP 2552),4,99.0,diagnostic only
+P08,P08-2,GMP 2552,effective_radius_kpc,out_of_scope,,,,J130038.63+272835.3 (GMP 2552),4,1.9,diagnostic only
+P08,P08-2,GMP 2552,stellar_mass_solar,out_of_scope,,,,J130038.63+272835.3 (GMP 2552),4,64000000.0,diagnostic only
+P08,P08-2,GMP 2552,dark_matter_fraction,out_of_scope,,,,J130038.63+272835.3 (GMP 2552),4,0.96,diagnostic only
+P08,P08-3,GMP 2662,ra,out_of_scope,,,,GMP 2662,1,195.11375,diagnostic only
+P08,P08-3,GMP 2662,dec,out_of_scope,,,,GMP 2662,1,27.43855,diagnostic only
+P08,P08-3,GMP 2662,distance_mpc,out_of_scope,,,,GMP 2662,1,99.0,diagnostic only
+P08,P08-3,GMP 2662,effective_radius_kpc,out_of_scope,,,,GMP 2662,1,1.66,diagnostic only
+P08,P08-3,GMP 2662,stellar_mass_solar,out_of_scope,,,,GMP 2662,1,70000000.0,diagnostic only
+P08,P08-3,GMP 2662,dark_matter_fraction,out_of_scope,,,,GMP 2662,1,0.94,diagnostic only

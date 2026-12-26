@@ -1,0 +1,40 @@
+{
+  "commit": "a9f66fa",
+  "reference_before_comparison_sha256": "f90223e155a35d9b3fb5f61d9d667a2e81eea05416237c304ffa094503eac762",
+  "review_copy_sha256": "226a69f711bf326e0f95b7545823bf84f38ccb42ed0afbde6e9da74ab45b9c6f",
+  "changes": "After freeze, clarified J2000.0 for P07 and the common P03 distance error in context only. No changes to eligibility, labels, numbers, intervals or comparisons. Review copy uses LF.",
+  "papers": {
+    "2504.02071v1": {
+      "url": "https://arxiv.org/pdf/2504.02071v1",
+      "sha256": "e771239eb030c74eaf6f938bb7421d67ab10b789278cae64528f4bcbdca4630c"
+    },
+    "2410.18811v1": {
+      "url": "https://arxiv.org/pdf/2410.18811v1",
+      "sha256": "c5c0ec92af39cd7f0b460ff57a805012b975872af41734738b8a9c67259f4994"
+    },
+    "1909.01363v2": {
+      "url": "https://arxiv.org/pdf/1909.01363v2",
+      "sha256": "f7b81a420abd94bb2d3a5c95ab1b9d42b844367f88e2df6177dc18a624c82917"
+    },
+    "2405.13502v1": {
+      "url": "https://arxiv.org/pdf/2405.13502v1",
+      "sha256": "b7488116537829eae34e8f827b9829cab17c431afce243a870ca02bb9a3d8693"
+    },
+    "2402.04304v2": {
+      "url": "https://arxiv.org/pdf/2402.04304v2",
+      "sha256": "026e8a0dd20290c254f8ed4ce4fc7e307e3d0ae9495a27daafbdc396adaeadf3"
+    },
+    "2606.05144v2": {
+      "url": "https://arxiv.org/pdf/2606.05144v2",
+      "sha256": "cd21de8ede225dae3c87190042277b02dfb1bf78b6523eb4647815ecead4eb3c"
+    },
+    "2102.04564v1": {
+      "url": "https://arxiv.org/pdf/2102.04564v1",
+      "sha256": "b555bd31b495f1a4058a3c9ae59703494fb984f698cc8e527c1470a9817e43d6"
+    },
+    "2111.01140v2": {
+      "url": "https://arxiv.org/pdf/2111.01140v2",
+      "sha256": "0136b7d37d3c06918d3edd36819e7408c29012dd952cf067ac97f65602218839"
+    }
+  }
+}

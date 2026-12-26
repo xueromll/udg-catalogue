@@ -1,0 +1,9 @@
+paper,arxiv_id,title,pdf,scope,slots,role
+P01,2504.02071v1,Stellar tidal streams around nearby spiral galaxies with deep imaging from amateur telescopes,https://arxiv.org/pdf/2504.02071v1,NGC 150 tidal-stream candidate,1,pilot
+P02,2410.18811v1,A Tale of NGC 3785: The Formation of an Ultra-Diffuse Galaxy at the end of the Longest Tidal Tail,https://arxiv.org/pdf/2410.18811v1,Candidate at the end of the NGC 3785 tail,1,pilot
+P03,1909.01363v2,Off the baryonic Tully-Fisher relation: a population of baryon-dominated ultra-diffuse galaxies,https://arxiv.org/pdf/1909.01363v2,Six study galaxies in paper order,6,pilot
+P04,2405.13502v1,Euclid: Early Release Observations -- Dwarf galaxies in the Perseus galaxy cluster,https://arxiv.org/pdf/2405.13502v1,"First four explicitly identified UDGs in table order, then text order",4,pilot
+P05,2402.04304v2,Ultra-deep imaging of NGC1052-DF2 and NGC1052-DF4 to unravel their origins,https://arxiv.org/pdf/2402.04304v2,DF2 and DF4,2,pilot
+P06,2606.05144v2,New Measurements of Distances to Galaxies in the NGC 1052 Field with the Hubble and James Webb Space Telescopes: Testing the Bullet-Dwarf Origin of the Trail,https://arxiv.org/pdf/2606.05144v2,DF2 and DF4,2,pilot
+P07,2102.04564v1,Resolved HI in two ultra-diffuse galaxies from contrasting non-cluster environments,https://arxiv.org/pdf/2102.04564v1,Both study galaxies,2,pilot
+P08,2111.01140v2,Transforming gas-rich low-mass disky galaxies into ultra-diffuse galaxies by ram pressure,https://arxiv.org/pdf/2111.01140v2,"Tables 1 and 2, rows 13, 14 and 16",3,diagnostic
