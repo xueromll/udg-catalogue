@@ -25,15 +25,25 @@ from sci_etl_core import (
     RawRecord,
     ShutdownSignal,
 )
-from sci_etl_core.claims import AsyncRejectionStore, AsyncSqliteRejectionStore, content_hash
+from sci_etl_core.claims import (
+    AsyncRejectionStore,
+    AsyncSqliteRejectionStore,
+    content_hash,
+)
 from sci_etl_core.config import PipelineConfig
-from sci_etl_core.parsers import LatexTarballParser, PdfPlumberParser
+from sci_etl_core.parsers import LatexTarballParser
 from sci_etl_core.search import AsyncTextSearchStore
 
 from udg_catalogue.arxiv import FullTextCache, PoliteRateLimiter, watch_responses
 from udg_catalogue.config import KEY_COLUMN, MEASUREMENT_FIELDS, CatalogueConfig
+from udg_catalogue.layout import LayoutParser
 from udg_catalogue.literature import PaperLibrary, build_chunker, open_paper_library
-from udg_catalogue.progress import LoggingExtractor, LoggingParser, LoggingRelevanceFilter, PipelineEventLogger
+from udg_catalogue.progress import (
+    LoggingExtractor,
+    LoggingParser,
+    LoggingRelevanceFilter,
+    PipelineEventLogger,
+)
 from udg_catalogue.prompts import EXTRACTION_PROMPT, RELEVANCE_PROMPT
 from udg_catalogue.provenance import capture
 from udg_catalogue.validation import ExtractionValidator
@@ -234,7 +244,7 @@ def _assemble(
         config.http,
         config.pipeline,
         client=http_client,
-        pdf_parser=LoggingParser(PdfPlumberParser(), "PDF", logger.info),
+        pdf_parser=LoggingParser(LayoutParser(), "PDF", logger.info),
         latex_parser=LoggingParser(LatexTarballParser(), "LaTeX source", logger.info),
         rate_limiter=limiter,
     )

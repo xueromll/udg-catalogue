@@ -26,7 +26,8 @@ def replay(record, text, result):
         entity = {k: v for k, v in row.items() if k != "_provenance"}
         decision = validator.validate(entity)
         if decision.ok:
-            accepted.append(row)
+            stamp = ExtractionStamp.from_dict(row["_provenance"]["stamp"])
+            accepted.append(capture(entity, record.record_id, prepared, stamp, digest))
         else:
             rejected.append({"entity": entity, "violations": [{"code": v.code} for v in decision.violations]})
     for entry in result["rejections"]:
@@ -45,9 +46,10 @@ def main():
     parser.add_argument("pdf_directory", type=Path)
     parser.add_argument("original", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--legacy", action="store_true", help="Reproduce the original pdfplumber input")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    for record, text in prepare(args.pdf_directory):
+    for record, text in prepare(args.pdf_directory, legacy=args.legacy):
         name = f"{record.record_id}.json"
         result = json.loads((args.original / name).read_text(encoding="utf-8"))
         updated = replay(record, text, result)

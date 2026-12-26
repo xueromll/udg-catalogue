@@ -19,6 +19,7 @@ from sci_etl_core.claims import (
 from sci_etl_core.processors import DeduplicationStep, Processor
 
 from udg_catalogue.config import KEY_COLUMN, MEASUREMENT_FIELDS
+from udg_catalogue.evidence import fold, locate, table_span
 
 UNITS = {
     "ra": "deg",
@@ -54,17 +55,25 @@ def capture(entity: dict, record_id: str, text: str, stamp: ExtractionStamp, tex
             entry[key] = str(item.get(key) or "").strip()
         entry.update(details)
         quote = details["quote"]
-        start = text.find(quote)
-        if not quote or start < 0:
+        hits = locate(text, quote)
+        if not hits:
             entry["status"] = "unlocated"
             continue
-        if text.find(quote, start + 1) >= 0:
-            entry["status"] = "ambiguous"
-            continue
+        if len(hits) > 1:
+            hits = table_span(text, details["location"], quote)
+            if len(hits) != 1:
+                entry["status"] = "ambiguous"
+                continue
+            entry["scope"] = "cited-table"
+        start, end = hits[0]
+        source_quote = text[start:end]
+        entry["alignment"] = "exact" if source_quote == quote else "formatting"
         entry["status"] = "incomplete"
         if (
             not details["original"]
-            or not re.search(r"(?<![0-9.])" + re.escape(details["original"]) + r"(?![0-9]|[.][0-9])", quote)
+            or not re.search(
+                r"(?<![0-9.+−-])" + re.escape(fold(details["original"])) + r"(?![0-9]|[.][0-9])", fold(quote)
+            )
             or not details["unit"]
             or not details["conversion"]
         ):
@@ -73,10 +82,10 @@ def capture(entity: dict, record_id: str, text: str, stamp: ExtractionStamp, tex
             value = float(entity[field])
         except (ValueError, TypeError):
             continue
-        span = EvidenceSpan(record_id=record_id, start=start, end=start + len(quote), quote=quote)
-        context = ClaimContext.from_mapping({
-            key: entry[key] for key in ("origin", "method", "band", "aperture") if entry[key]
-        })
+        span = EvidenceSpan(record_id=record_id, start=start, end=end, quote=source_quote)
+        context = ClaimContext.from_mapping(
+            {key: entry[key] for key in ("origin", "method", "band", "aperture") if entry[key]}
+        )
         normalized = CanonicalValue(
             value=value,
             unit=UNITS[field],

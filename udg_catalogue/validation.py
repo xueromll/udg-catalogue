@@ -6,16 +6,22 @@ from collections.abc import Iterable, Mapping
 from typing import Any
 
 from sci_etl_core.claims import sentence_bounds
-from sci_etl_core.processors import KeywordExclusionValidator, RecordValidator, ValidationResult, Violation
+from sci_etl_core.processors import (
+    KeywordExclusionValidator,
+    RecordValidator,
+    ValidationResult,
+    Violation,
+)
 
 from udg_catalogue.config import (
     KEY_COLUMN,
-    MEASUREMENT_RANGES,
     MEASUREMENT_FIELDS,
+    MEASUREMENT_RANGES,
     PHYSICAL_FIELDS,
     POSITION_FIELDS,
     STRICTLY_POSITIVE_FIELDS,
 )
+from udg_catalogue.evidence import compact, fold
 
 SIMULATION_KEYWORDS: tuple[str, ...] = (
     "sim",
@@ -155,6 +161,61 @@ def _designation(name: str) -> re.Pattern[str]:
     return re.compile(r"(?<!\w)" + literal + r"(?!\w)", re.I)
 
 
+_TABLE = re.compile(r"^\[Table layout\]\n([^\n]+)\n(.*?)^\[/Table layout\]", re.M | re.S)
+_SAMPLE = re.compile(r"\bour sample\b", re.I)
+_MIXED = re.compile(
+    r"\b(?:some|subset|including|includes?|among|part of|mixed|except|interlopers?|and|both|or|plus|other|only some)\b",
+    re.I,
+)
+
+
+def _logical_rows(rows: str):
+    """Join wrapped numeric uncertainty lines without ever consuming a new named row."""
+    current = ""
+    for line in fold(rows).splitlines():
+        if current and re.fullmatch(r"[+±-]\d[\d. +±-]*", line):
+            current += " " + line
+        else:
+            if current:
+                yield current
+            current = line
+    if current:
+        yield current
+
+
+def group_member(tables, name: str, statement: str, eligibility: dict) -> bool:
+    """Require a homogeneous sample, caption link and an actual data row in one marked table."""
+    table = eligibility.get("table")
+    member = eligibility.get("member_quote")
+    if not isinstance(table, str) or not isinstance(member, str) or not member.strip():
+        return False
+    if not _SAMPLE.search(statement) or _MIXED.search(statement) or not _UDG.search(statement):
+        return False
+    if not re.search(
+        r"\bour sample (?:consists of|comprises|contains only|is composed of|is made up of)\b", statement, re.I
+    ):
+        return False
+    matches = [
+        (caption, rows) for caption, rows in tables if re.match(re.escape(table.strip()) + r"[.:]", caption, re.I)
+    ]
+    if len(matches) != 1:
+        return False
+    caption, rows = matches[0]
+    if (
+        not _SAMPLE.search(caption)
+        or _DISQUALIFY.search(caption)
+        or re.search(r"\b(?:mixed|subset|except|interlopers?)\b", caption, re.I)
+    ):
+        return False
+    quoted = " ".join(fold(member).split())
+    if not re.match(re.escape(name) + r"\s+[+-]?\d", quoted, re.I):
+        return False
+    return any(
+        not _DISQUALIFY.search(line) and (line == quoted or line.startswith(quoted + " "))
+        for line in _logical_rows(rows)
+    )
+
+
 class ExtractionValidator(GalaxyValidator):
     """Screen new extractions against the exact text sent to the model.
 
@@ -164,11 +225,11 @@ class ExtractionValidator(GalaxyValidator):
     def __init__(self) -> None:
         super().__init__()
         self.sentences: list[tuple[str, str]] = []
+        self.tables: list[tuple[str, str]] = []
 
     def set_source(self, text: str) -> None:
-        self.sentences = [
-            (text[start:end], "".join(text[start:end].split())) for start, end in sentence_bounds(text)
-        ]
+        self.tables = _TABLE.findall(text)
+        self.sentences = [(fold(text[a:b]), compact(text[a:b])) for a, b in sentence_bounds(text)]
 
     def validate(self, record: dict[str, Any]) -> ValidationResult:
         result = super().validate(record)
@@ -183,16 +244,19 @@ class ExtractionValidator(GalaxyValidator):
             return _violation("eligibility-review", "eligibility", "no explicit current UDG classification")
         quote = eligibility.get("quote")
         # Check the entire source sentence. A clipped quote can hide a negation or "progenitor".
-        compact = "".join(quote.split()) if isinstance(quote, str) else ""
-        matches = [part for part, joined in self.sentences if compact and compact in joined]
+        quote = fold(quote) if isinstance(quote, str) else ""
+        target = compact(quote)
+        matches = [part for part, joined in self.sentences if target and target in joined]
         if not matches:
             return _violation("eligibility-unlocated", "eligibility", "classification quote missing from input")
-        name = str(record[KEY_COLUMN]).strip()
+        name = fold(str(record[KEY_COLUMN]).strip())
+        quote = " ".join(quote.split())
         designation = _designation(name)
+        direct = designation.search(quote) and _UDG.search(designation.sub(" ", quote))
+        group = group_member(self.tables, name, quote, eligibility) and not any(_MIXED.search(part) for part in matches)
         if (
-            len(re.split(r"(?<=[.!?])\s+", quote)) != 1
-            or not designation.search(quote)
-            or not _UDG.search(designation.sub(" ", quote))
+            len(sentence_bounds(quote)) != 1
+            or not (direct or group)
             or _DISQUALIFY.search(quote)
             or any(_DISQUALIFY.search(part) for part in matches)
         ):

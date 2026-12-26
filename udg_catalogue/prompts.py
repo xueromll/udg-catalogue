@@ -4,7 +4,7 @@ Return data ONLY as a JSON object matching this schema:
   "galaxies": [
     {
       "galaxy_name": "string",
-      "eligibility": {"status": "udg or candidate", "quote": "exact classification passage naming this object"},
+      "eligibility": {"status": "udg or candidate", "quote": "classification text", "table": null, "member_quote": null},
       "ra": "number",
       "dec": "number",
       "distance_mpc": "number",
@@ -27,7 +27,14 @@ CRITICAL RULES FOR OBJECT FILTERING:
 5. "quote" is the sentence from the text that gives this object's values, or that names it when the text gives none, copied exactly, without paraphrasing or merging sentences.
 
 6. Require CURRENT explicit UDG membership. For eligibility.status use "udg" or "candidate".
-Copy one exact classification passage including the exact designation and a separate UDG label.
+Use the shortest contiguous, exact classification sentence or clause naming this object and a separate UDG label.
+Where possible use a clause without citations. Preserve spelling, identifiers, signs and punctuation.
+Alternatively, if the paper explicitly classifies its entire sample as UDGs and a table caption names that
+same sample, copy the complete group classification sentence in eligibility.quote. Set eligibility.table to
+the printed identifier, e.g. "Table 2", and eligibility.member_quote to the exact row starting with the name
+and a number from that [Table layout] block. Never infer membership from a mixed sample or mere proximity.
+The table layout is another view of the same data. Do not count either view twice.
+For a direct classification, leave the two table fields null.
 A name containing UDG is insufficient. For progenitor-only, comparison, simulated, negated,
 future-only or ambiguous classifications, set status to "review" for human screening.
 Never infer UDG membership solely from brightness, size or a nearby object's label.
@@ -45,7 +52,8 @@ Never invent derived measurements, infer zero from a qualitative statement, turn
 baryonic fraction into a dark matter fraction, or assign a host value without explicit adoption.
 
 For EACH non-null measurement add an evidence entry keyed by its exact field name.
-Copy a contiguous quote including the original number and enough context to locate the object.
+Copy a short contiguous passage from the input including the original number. For a table use its
+aligned row exactly as printed, preserving units in the unit field and table identifier in location.
 Copy the original numeric text exactly, the original unit (1 for a fraction), the conversion
 (or identity), and a table/row or section if available. The example illustrates format only.
 Never invent evidence. Omit unavailable evidence without changing the measured values.

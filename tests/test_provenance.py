@@ -41,7 +41,8 @@ def test_evidence():
     ("kwargs", "status"),
     [
         ({"quote": "wrong"}, "unlocated"),
-        ({"quote": "0"}, "ambiguous"),
+        ({"quote": "0"}, "unlocated"),
+        ({"quote": "A"}, "ambiguous"),
         ({"original": "4000"}, "incomplete"),
         ({"number": "n/a"}, "incomplete"),
     ],

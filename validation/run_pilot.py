@@ -13,6 +13,7 @@ from sci_etl_core.claims import InMemoryRejectionStore, content_hash
 from sci_etl_core.parsers import PdfPlumberParser
 
 from udg_catalogue.config import PathsConfig, load_catalogue_config
+from udg_catalogue.layout import LayoutParser
 from udg_catalogue.pipeline import (
     EXTRACTION_MAX_CHARS,
     build_catalogue_exporter,
@@ -25,7 +26,8 @@ from udg_catalogue.prompts import EXTRACTION_PROMPT
 ROOT = Path(__file__).resolve().parent
 
 
-def prepare(folder: Path):
+def prepare(folder: Path, *, legacy=False):
+    parser = PdfPlumberParser() if legacy else LayoutParser()
     manifest = json.loads((ROOT / "pilot-review/review-manifest.json").read_text())["papers"]
     with (ROOT / "papers.csv").open(newline="", encoding="utf-8") as stream:
         papers = list(csv.DictReader(stream))
@@ -39,7 +41,7 @@ def prepare(folder: Path):
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != manifest[key]["sha256"]:
             raise ValueError(f"PDF checksum mismatch for {key}")
-        text = PdfPlumberParser().extract_text(data)
+        text = parser.extract_text(data)
         if not text.strip():
             raise ValueError(f"No text for {key}")
         print(f"{key}: {min(len(text), EXTRACTION_MAX_CHARS)}/{len(text)} characters within cap", flush=True)
@@ -63,6 +65,7 @@ async def run(inputs, destination: Path, config):
             result = {
                 "record_id": record.record_id,
                 "model": config.llm.model,
+                "parser": "layout-v1",
                 "prompt_hash": content_hash(EXTRACTION_PROMPT),
                 "parsed_text_hash": content_hash(text),
                 "parsed_characters": len(text),

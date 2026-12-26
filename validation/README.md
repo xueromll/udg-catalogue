@@ -141,7 +141,7 @@ objects as misses wherever the reference contains reported measurements.
 
 ```sh
 .venv/bin/python -m validation.score_pilot output/pilot-01
-.venv/bin/python -m validation.replay_pilot /path/to/pdfs output/pilot-01 output/replay-01
+.venv/bin/python -m validation.replay_pilot /path/to/pdfs output/pilot-01 output/replay-01 --legacy
 .venv/bin/python -m validation.score_pilot output/replay-01
 ```
 
@@ -159,3 +159,14 @@ Replay checks the parsed text hash and reruns validation on archived responses
 without making model calls. Original output order cannot be inferred from
 rejection IDs, so replay evaluates pre-merge fields only. Report changed rules
 as exploratory when they were developed after viewing results.
+
+
+### Comparing parsers
+
+Use a new directory per run. The default parser now combines Poppler
+reading order and table rows. For a replay of the first pilot using its
+original pdfplumber parser, pass `--legacy` to `validation.replay_pilot`.
+Replays verify the complete parsed input hash and character cap before
+applying current validation to accepted and rejected proposals. They do not
+reorder candidates to infer merge winners. Score the original and replay
+directories individually. Keep post-run adjustments separate from live results.

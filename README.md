@@ -571,7 +571,7 @@ Contributions are welcome, from corrections to catalogue values to code improvem
 | **Language** | Python 3.11 |
 | **ETL framework** | sci-etl-core (arXiv extraction, LLM steps, CSV export, rejection store, state, processors) |
 | **AI / LLM** | DeepSeek V4-Flash through sci-etl-core's OpenAI-compatible client |
-| **Document parsing** | pdfplumber, LaTeX parsing in sci-etl-core |
+| **Document parsing** | Poppler, pdfplumber fallback and LaTeX parsing in sci-etl-core |
 | **Data processing** | pandas, NumPy, scikit-learn (DBSCAN) |
 | **Search** | sci-etl-core search (SQLite FTS5, BM25, rank fusion, discovery graphs), sentence-transformers embeddings |
 | **Astronomy** | astropy (coordinates, cross-matching, constellations) |
@@ -599,17 +599,35 @@ GitHub: [xueromll](https://github.com/xueromll)
 
 Email: [lanhua1122333@gmail.com](mailto:lanhua1122333@gmail.com)
 
+## Reading papers with multiple columns
+
+Install Poppler (`pdftotext`, provided by `poppler-utils` on Debian and
+`poppler` on Arch) to use the same parser as the Docker image. Poppler
+reads prose in column order. A second pass adds labelled table blocks
+from the physical layout alongside each page. These are two views of the
+same paper. Table detection uses caption and spacing heuristics and may
+miss rotated, scanned or irregular tables. If Poppler is unavailable or
+cannot read a PDF, the parser falls back to Core's pdfplumber reader.
+The extraction cap still applies to the combined input.
+
 ## Eligibility and alternative estimates
 
-For new extractions the paper must describe the named object as a current UDG
-or a candidate. Supply a verbatim classification quote in one sentence with
-the designation and a separate UDG label. The validator ignores whitespace and checks the surrounding
-sentence for conflicting language, including future evolution, comparisons
-and negation. Missing, uncertain and unsupported classifications go to the
-rejection store. Review a rejected classification against the original paper.
-This conservative text check can miss classifications spread over prose and
-tables, and a name near a label does not prove membership. Older rows remain
-unchanged until re-extracted.
+New extractions need an explicit present-day UDG or candidate
+classification. A direct quote must name the object and give a separate
+class label. The validator checks the surrounding sentence for conflicting
+language. It ignores whitespace and typographic dash differences.
+
+For a homogeneous sample, supply the classification sentence in
+`eligibility.quote`, a printed identifier in `eligibility.table` and
+the row beginning with the object designation and a number in
+`eligibility.member_quote`. The validator requires an unambiguous labelled
+table whose caption refers to the same sample. It checks the first
+column and the quoted tokens and joins wrapped numeric uncertainty lines.
+A mixed sample, missing row, comparison or future-only classification
+needs manual review. This English-language rule deliberately misses some
+valid phrasings. Neither a nearby label nor a matching number alone
+establishes object membership. Rejections remain available for review.
+Older rows stay unchanged until re-extracted.
 
 The model assigns an origin to each field based on the source paper.
 
@@ -651,8 +669,14 @@ The same name and sky matches still take the first available value.
 
 New extraction runs ask for an original value, unit, conversion, quote and
 location per field. The raw CSV stores provenance in `extra`. A unique
-literal quote containing the original number yields a `located` claim with
+quote containing the original number yields a `located` claim with
 offsets into the prepared model input, its text hash and extraction stamp.
+Alignment accepts whitespace variations, line-break hyphenation inside
+words and equivalent dash glyphs. It never rounds the number. The nested
+claim preserves the exact source substring and offsets. The outer evidence
+keeps the proposed quote and labels exact or formatting-only alignment.
+Repeated text can resolve only when a single cited table block contains a
+unique match. These entries carry the scope `cited-table`.
 Read it with `Claim.from_row(item["evidence"]["claim"])` and use canonical
 values for comparisons. Check the paper manually for object identity,
 units and conversion. A matching string alone establishes none of these.
