@@ -187,7 +187,9 @@ def test_ingestion_exports_galaxies_and_remembers_each_relevant_paper(ingestion_
     assert processed == 1
     raw = pd.read_csv(ingestion_config.paths.raw_catalogue, dtype={"record_id": str})
     assert raw.columns.tolist() == ["record_id", *EXTRACTED_GALAXIES[0], "extra"]
-    assert raw["extra"].isna().all()
+    provenance = json.loads(raw.iloc[0]["extra"])["_provenance"]
+    assert provenance["stamp"]["prompt_hash"]
+    assert provenance["fields"]["ra"]["status"] == "missing"
     assert raw.drop(columns="extra").to_dict("records") == [{"record_id": OBSERVATIONAL_ID, **EXTRACTED_GALAXIES[0]}]
     assert "Entity rejected by validation: 'mock_udg_1' (name matches simulation keyword 'mock')" in caplog.messages
     (rejected,) = asyncio.run(unresolved_rejections(ingestion_config))

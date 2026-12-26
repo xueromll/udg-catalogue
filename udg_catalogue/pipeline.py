@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import Callable, Sequence
 from typing import Any
@@ -24,7 +25,7 @@ from sci_etl_core import (
     RawRecord,
     ShutdownSignal,
 )
-from sci_etl_core.claims import AsyncRejectionStore, AsyncSqliteRejectionStore
+from sci_etl_core.claims import AsyncRejectionStore, AsyncSqliteRejectionStore, content_hash
 from sci_etl_core.config import PipelineConfig
 from sci_etl_core.parsers import LatexTarballParser, PdfPlumberParser
 from sci_etl_core.search import AsyncTextSearchStore
@@ -34,6 +35,7 @@ from udg_catalogue.config import KEY_COLUMN, MEASUREMENT_FIELDS, CatalogueConfig
 from udg_catalogue.literature import PaperLibrary, build_chunker, open_paper_library
 from udg_catalogue.progress import LoggingExtractor, LoggingParser, LoggingRelevanceFilter, PipelineEventLogger
 from udg_catalogue.prompts import EXTRACTION_PROMPT, RELEVANCE_PROMPT
+from udg_catalogue.provenance import capture
 from udg_catalogue.validation import build_galaxy_validator
 
 EXTRACTION_RESULT_KEY = "galaxies"
@@ -82,13 +84,23 @@ def build_llm_client(config: CatalogueConfig) -> AsyncLLMClient:
     return AsyncOpenAICompatibleClient.from_config(config.llm)
 
 
+class GalaxyExtractor(AsyncLLMEntityExtractor[dict[str, Any]]):
+    async def extract_record(self, record: RawRecord, text: str | bytes) -> Sequence[dict[str, Any]]:
+        entities = await super().extract_record(record, text)
+        if not entities:
+            return []
+        prepared = await asyncio.to_thread(self.prepare, text)
+        digest = content_hash(prepared)
+        return [capture(entity, record.record_id, prepared, self.stamp, digest) for entity in entities]
+
+
 def build_entity_extractor(
     config: CatalogueConfig,
     llm_client: AsyncLLMClient,
     rejections: AsyncRejectionStore | None = None,
 ) -> AsyncLLMEntityExtractor[dict[str, Any]]:
     """Extract galaxies and apply the catalogue rules; each rejected galaxy is logged with its reasons and kept."""
-    return AsyncLLMEntityExtractor(
+    return GalaxyExtractor(
         llm_client,
         EXTRACTION_PROMPT,
         result_key=EXTRACTION_RESULT_KEY,

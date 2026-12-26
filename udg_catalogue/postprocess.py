@@ -25,6 +25,7 @@ from udg_catalogue.astrometry import (
     SkyPositionMatcher,
 )
 from udg_catalogue.config import KEY_COLUMN, MEASUREMENT_FIELDS, CatalogueConfig
+from udg_catalogue.provenance import ROW_ID, TracedMerge
 from udg_catalogue.naming import AliasKeyStep, GalaxyNameNormalizer
 
 NORMALIZED_KEY_COLUMN = "_norm_key"
@@ -78,7 +79,19 @@ class RawRowsStep(Processor):
         return prepared
 
 
-def build_catalogue_chain(config: CatalogueConfig, normalizer: KeyNormalizer | None = None) -> ProcessorChain:
+def _merge_step(config: CatalogueConfig, source_column: str) -> DeduplicationStep:
+    return DeduplicationStep(
+        NORMALIZED_KEY_COLUMN,
+        matcher=SkyPositionMatcher(),
+        match_threshold=config.deduplication.max_separation_arcsec,
+        source_column=source_column,
+        sources_column=SOURCE_PAPERS_COLUMN,
+    )
+
+
+def build_catalogue_chain(
+    config: CatalogueConfig, normalizer: KeyNormalizer | None = None, *, traced_merge: TracedMerge | None = None
+) -> ProcessorChain:
     """Merge the raw rows into one row per galaxy, listing the papers each galaxy's rows came from.
 
     Rows match by name key, joined across aliases given in parentheses, and
@@ -96,13 +109,7 @@ def build_catalogue_chain(config: CatalogueConfig, normalizer: KeyNormalizer | N
                 max_separation_arcmin=deduplication.namesake_separation_arcmin,
                 max_distance_ratio=deduplication.namesake_distance_ratio,
             ),
-            DeduplicationStep(
-                NORMALIZED_KEY_COLUMN,
-                matcher=SkyPositionMatcher(),
-                match_threshold=deduplication.max_separation_arcsec,
-                source_column=INTERNAL_COLUMN_PREFIX + RECORD_COLUMN,
-                sources_column=SOURCE_PAPERS_COLUMN,
-            ),
+            traced_merge or _merge_step(config, INTERNAL_COLUMN_PREFIX + RECORD_COLUMN),
             CompletenessStep(list(MEASUREMENT_FIELDS)),
             ConstellationStep(),
             ClusteringStep(
@@ -188,8 +195,17 @@ def build_sorted_catalogue(
             "Pass --replace-catalogue to build the catalogue from the raw rows alone."
         )
         return existing
-    catalogue = build_catalogue_chain(config, normalizer).process(raw)
-    write_catalogue(catalogue, destination)
+    trace = TracedMerge(_merge_step(config, ROW_ID))
+    catalogue = build_catalogue_chain(config, normalizer, traced_merge=trace).process(raw)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    sidecar = destination.with_name("measurement_provenance.jsonl")
+    staging = sidecar.with_suffix(".jsonl.tmp")
+    try:
+        trace.write(catalogue, staging)
+        write_catalogue(catalogue, destination)
+        staging.replace(sidecar)
+    finally:
+        staging.unlink(missing_ok=True)
     for line in describe_catalogue(catalogue):
         log(line)
     log(f"Sorted catalogue written to {destination}")

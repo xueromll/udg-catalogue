@@ -598,3 +598,36 @@ Maintained by **Lan**
 GitHub: [xueromll](https://github.com/xueromll)
 
 Email: [lanhua1122333@gmail.com](mailto:lanhua1122333@gmail.com)
+
+## Tracing a measurement
+
+A successful sorted rebuild also writes `measurement_provenance.jsonl` next
+to the sorted CSV. The run manifest records the sidecar checksum. Keep the
+three files together and verify their checksums before joining them. The
+released CSV predates this feature. A list of papers cannot identify the
+source of a particular measurement.
+
+Each JSON line describes one numeric candidate. Join on the one-based
+`catalogue_row` (excluding the header) and `field`. The line with
+`selected: true` supplied the published value. All other candidates remain
+available, including disagreements. `raw_row` is one-based in the input
+CSV. Both row numbers belong to this build only. Zero is a value.
+The same name and sky matches still take the first available value.
+
+New extraction runs ask for an original value, unit, conversion, quote and
+location per field. The raw CSV stores provenance in `extra`. A unique
+literal quote containing the original number yields a `located` claim with
+offsets into the prepared model input, its text hash and extraction stamp.
+Read it with `Claim.from_row(item["evidence"]["claim"])` and use canonical
+values for comparisons. Check the paper manually for object identity,
+units and conversion. A matching string alone establishes none of these.
+
+Review `missing`, `ambiguous`, `unlocated` and `incomplete` evidence separately.
+Old rows have `legacy` status. A galaxy-wide quote is never promoted to
+field evidence. Do not discard unresolved values when reporting coverage.
+Changing the extraction prompt may change new model outputs. Rebuilding
+the same raw input does not call a model.
+
+Run the offline checks with `python -m pytest tests/test_provenance.py`.
+The archive regression uses synthetic row labels solely to check that the
+two merge paths produce identical CSVs. Those labels are not paper IDs.

@@ -65,6 +65,7 @@ def build_manifest(config: CatalogueConfig, now: Callable[[], datetime] | None =
         "query": config.pipeline.search_query,
         "processed_arxiv_ids": processed_ids(paths.processed_ids),
         "raw_catalogue": {"rows": count_rows(paths.raw_catalogue), "sha256": file_sha256(paths.raw_catalogue)},
+        "measurement_provenance_sha256": file_sha256(paths.sorted_catalogue.with_name("measurement_provenance.jsonl")),
         "sorted_catalogue": {
             "rows": count_rows(paths.sorted_catalogue),
             "sha256": file_sha256(paths.sorted_catalogue),
