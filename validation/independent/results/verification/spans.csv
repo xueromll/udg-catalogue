@@ -1,0 +1,24 @@
+arxiv_id,slot,name,field,value,status,verified_span,location,origin,model_error,reviewed_error
+2611.35656v1,H04-1,AGC 748816,ra,21.9866,located,True,"Table 2, AGC 748816 row",observed,±0.000199,0.000199
+2611.35656v1,H04-1,AGC 748816,dec,14.5024,located,True,"Table 2, AGC 748816 row",observed,±0.000222,0.000222
+2611.35656v1,H04-1,AGC 748816,distance_mpc,87.2,located,True,"Table 1, AGC 748816 row",assumed,±2.2,
+2611.35656v1,H04-1,AGC 748816,effective_radius_kpc,3.4,located,True,Section 2.1,assumed,,
+2611.35656v1,H04-1,AGC 748816,stellar_mass_solar,39000000.0,unlocated,False,"Section 3.3.1, AGC 748816",derived,,
+2611.35656v1,H04-2,AGC 110319,ra,21.3193,located,True,"Table 2, AGC 110319 row",observed,±0.000264,0.000264
+2611.35656v1,H04-2,AGC 110319,dec,14.1482,located,True,"Table 2, AGC 110319 row",observed,±0.000218,0.000218
+2611.35656v1,H04-2,AGC 110319,distance_mpc,69.9,located,True,"Table 1, AGC 110319 row",assumed,±2.3,
+2611.35656v1,H04-2,AGC 110319,effective_radius_kpc,2.7,located,True,Section 2.1,assumed,,
+2611.35656v1,H04-2,AGC 110319,stellar_mass_solar,316227766.0168379,located,True,"Table 1, AGC 110319 row",derived,±0.04,
+2611.01653v1,H09-1,Coma-B122,ra,196.09277,located,True,Table 1,observed,,
+2611.01653v1,H09-1,Coma-B122,dec,28.76435,located,True,Table 1,observed,,
+2611.01653v1,H09-1,Coma-B122,distance_mpc,100,located,True,Table 1; Section 2.1,assumed,,
+2611.01653v1,H09-1,Coma-B122,effective_radius_kpc,3.2,located,True,Table 1,fitted,± 0.05,0.05
+2611.01653v1,H09-1,Coma-B122,stellar_mass_solar,104712854.8,located,True,Table 1,derived,± 0.10,0.10
+2610.39431v1,,AGC 114905,distance_mpc,76,located,True,Introduction,observed,± 5,
+2610.07467v1,,NGC 1052-DF2,distance_mpc,13,located,True,Section 1 Introduction,unknown,,
+2610.07467v1,,NGC 1052-DF2,distance_mpc,21.7,unlocated,False,Section 1 Introduction,observed,± 1.2 Mpc,
+2610.07467v1,,NGC 1052-DF2,distance_mpc,16.2,located,True,Section 1 Introduction,derived,± 1.3 (stat.) ± 1.7 (sys.) Mpc,
+2610.07467v1,,NGC 1052-DF2,distance_mpc,19.1,located,True,Section 1 Introduction,derived,± 4.3 Mpc,
+2610.07467v1,,NGC 1052-DF4,distance_mpc,13,located,True,Section 1 Introduction,unknown,,
+2610.07467v1,,NGC 1052-DF4,distance_mpc,20.0,located,True,Section 1 Introduction,observed,± 1.6 Mpc,
+2610.07467v1,,NGC 1052-DF7,stellar_mass_solar,10471285.48,located,True,Section 4.3.2 Baryonic Budget,fitted,,

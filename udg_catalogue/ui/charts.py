@@ -17,7 +17,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from udg_catalogue.config import KEY_COLUMN
-from udg_catalogue.maps import cluster_label
+from udg_catalogue.maps import NO_VALUE, cluster_label, split_missing
 from udg_catalogue.ui.tokens import ACCENT, CANVAS, CATEGORICAL, FONT_MONO, INK, MUTED, SEPARATOR, TYPE_12, measure_scale, plotly_layout
 
 MASS_COLUMN = "stellar_mass_solar"
@@ -31,11 +31,9 @@ CHART_HEIGHT = 360
 SCATTER_HEIGHT = 460
 WALL = "#EDEFF2"
 OTHER = "#C4CAD3"  # clusters beyond the palette: lighter than the unclustered grey, named on hover only
-NO_VALUE = "no value"
 OUTLINE: dict[str, Any] = {"color": INK, "width": 1}  # every map point gets an edge so overlapping galaxies stay apart
 MARKER_SHRINK = 1.3  # map markers a little under the report size so the dense core does not merge into one blob
 OUTLIER_QUANTILE = 0.98  # galaxies beyond this radius are pinned to it, so a few far ones do not shrink the rest
-_POINT_FIELDS = ("x", "y", "z", "text", "hovertext", "ids", "customdata")
 AXIS: dict[str, Any] = {
     "gridcolor": SEPARATOR,
     "linecolor": INK,
@@ -79,34 +77,6 @@ def slate(figure: go.Figure, height: int | None = None) -> go.Figure:
     return figure
 
 
-def split_missing(trace: go.Scatter3d) -> go.Scatter3d | None:
-    """Move the points whose measure is missing out of ``trace`` into a grey ``no value`` trace, or ``None`` if none is.
-
-    A missing measure must not be drawn as the lowest value of the scale: on a
-    dark-matter fraction map most galaxies have no fraction at all.
-    """
-    colour = np.asarray(trace.marker.color, dtype=float)
-    missing = np.isnan(colour)
-    if not missing.any():
-        return None
-    payload = trace.to_plotly_json()
-    payload.pop("type", None)
-    grey = go.Scatter3d(payload)
-    keep = ~missing
-    for field in _POINT_FIELDS:
-        values = getattr(trace, field)
-        if values is not None:
-            setattr(grey, field, np.asarray(values)[missing])
-            setattr(trace, field, np.asarray(values)[keep])
-    if trace.marker.size is not None and np.ndim(trace.marker.size) == 1:
-        grey.marker.size = np.asarray(trace.marker.size)[missing]
-        trace.marker.size = np.asarray(trace.marker.size)[keep]
-    trace.marker.color = colour[keep]
-    grey.marker.update(color=MUTED, coloraxis=None, colorscale=None, showscale=False)
-    grey.update(name=NO_VALUE, legendgroup=NO_VALUE, showlegend=True)
-    return grey
-
-
 def pull_in_outliers(figure: go.Figure, quantile: float = OUTLIER_QUANTILE) -> None:
     """Move every point farther from the origin than the ``quantile`` radius onto that radius, keeping its direction.
 
@@ -125,7 +95,7 @@ def pull_in_outliers(figure: go.Figure, quantile: float = OUTLIER_QUANTILE) -> N
         trace.x, trace.y, trace.z = (np.asarray(values, float) * scale for values in (trace.x, trace.y, trace.z))
 
 
-def restyle_map(figure: go.Figure) -> go.Figure:
+def restyle_map(figure: go.Figure, *, compress=True) -> go.Figure:
     """The 3D map on the canvas ground: Viridis for a measure, with galaxies that lack it in grey; by cluster, one hue
     each for the six largest clusters, grey for the unclustered and a lighter grey, off the legend, for every smaller
     cluster (hover still names it). The few farthest galaxies are pinned to the edge and markers are shrunk so the
@@ -138,15 +108,16 @@ def restyle_map(figure: go.Figure) -> go.Figure:
     )
     discrete = [trace for trace in figure.data if isinstance(trace.marker.color, str)]
     for trace in list(figure.data):
-        if trace not in discrete and (grey := split_missing(trace)) is not None:
+        if trace not in discrete and (grey := split_missing(trace, MUTED)) is not None:
             figure.add_trace(grey)
-    pull_in_outliers(figure)
+    if compress:
+        pull_in_outliers(figure)
     for trace in figure.data:
         trace.marker.line = OUTLINE
         trace.marker.opacity = 1
         trace.marker.sizeref = (trace.marker.sizeref or 1) * MARKER_SHRINK
         trace.marker.sizemin = 3
-    ranked = sorted((trace for trace in discrete if trace.name != UNCLUSTERED), key=lambda trace: -(0 if trace.x is None else len(trace.x)))
+    ranked = sorted((trace for trace in discrete if trace.name not in (UNCLUSTERED, NO_VALUE)), key=lambda trace: -(0 if trace.x is None else len(trace.x)))
     for rank, trace in enumerate(ranked):
         if rank < len(CATEGORICAL):
             trace.marker.color = CATEGORICAL[rank]
@@ -154,7 +125,7 @@ def restyle_map(figure: go.Figure) -> go.Figure:
             trace.marker.color = OTHER
             trace.showlegend = False
     for trace in discrete:
-        if trace.name == UNCLUSTERED:
+        if trace.name in (UNCLUSTERED, NO_VALUE):
             trace.marker.color = MUTED
     return figure
 

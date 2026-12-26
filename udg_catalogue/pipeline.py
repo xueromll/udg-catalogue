@@ -36,7 +36,7 @@ from sci_etl_core.search import AsyncTextSearchStore
 
 from udg_catalogue.arxiv import FullTextCache, PoliteRateLimiter, watch_responses
 from udg_catalogue.config import KEY_COLUMN, MEASUREMENT_FIELDS, CatalogueConfig
-from udg_catalogue.layout import LayoutParser
+from udg_catalogue.layout import SurveyLayoutParser
 from udg_catalogue.literature import PaperLibrary, build_chunker, open_paper_library
 from udg_catalogue.progress import (
     LoggingExtractor,
@@ -244,7 +244,7 @@ def _assemble(
         config.http,
         config.pipeline,
         client=http_client,
-        pdf_parser=LoggingParser(LayoutParser(), "PDF", logger.info),
+        pdf_parser=LoggingParser(SurveyLayoutParser(), "PDF", logger.info),
         latex_parser=LoggingParser(LatexTarballParser(), "LaTeX source", logger.info),
         rate_limiter=limiter,
     )

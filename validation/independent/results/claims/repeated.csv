@@ -1,0 +1,3 @@
+row,galaxy,field,unit,candidates,known_sources,distinct,minimum,maximum,assumed,review
+5,NGC 1052-DF2,distance_mpc,Mpc,4,1,4,13.0,21.7,False,check identity and context
+6,NGC 1052-DF4,distance_mpc,Mpc,2,1,2,13.0,20.0,False,check identity and context

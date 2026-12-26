@@ -1,0 +1,4 @@
+factor,rows,at_or_above_1_5,crosses_up,crosses_down,median_radius_kpc,median_stellar_mass_solar
+0.9,273,226,0,31,2.25,89100000.0
+1.0,273,257,0,0,2.5,110000000.0
+1.1,273,265,8,0,2.75,133100000.00000001

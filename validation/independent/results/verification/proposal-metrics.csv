@@ -1,0 +1,8 @@
+field,tp,fp,fn,precision,recall
+all,27,0,0,1.0,1.0
+ra,5,0,0,1.0,1.0
+dec,5,0,0,1.0,1.0
+distance_mpc,7,0,0,1.0,1.0
+effective_radius_kpc,5,0,0,1.0,1.0
+stellar_mass_solar,5,0,0,1.0,1.0
+dark_matter_fraction,0,0,0,,

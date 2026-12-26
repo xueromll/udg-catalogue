@@ -1,0 +1,81 @@
+paper,state,index,name,slot,reasons
+H01,rejections,0,AGC 114905,,no-measurement
+H01,rejections,1,AGC 229110,,no-measurement
+H01,rejections,2,AGC 242019,,no-measurement
+H01,rejections,3,AGC 122966,,no-measurement
+H01,rejections,4,KK 176,,no-measurement
+H01,rejections,5,AGC 248937,,no-measurement
+H01,rejections,6,AGC 239112,,no-measurement
+H02,rejections,0,NGC 1052-DF4,,no-measurement
+H02,rejections,1,NGC 1052-DF2,,no-measurement
+H03,rejections,0,DF9,,no-measurement
+H03,rejections,1,FCC224,,no-measurement
+H03,rejections,2,DF2,,no-measurement
+H03,rejections,3,DF4,,no-measurement
+H03,rejections,4,FCC240,,no-measurement
+H04,predictions,0,AGC 748816,H04-1,
+H04,predictions,1,AGC 110319,H04-2,
+H05,rejections,0,KiDS_52.12_-33.73,,eligibility-review
+H05,rejections,1,KiDS_53.93_-35.34,,eligibility-review
+H05,rejections,2,KiDS_7.98_-33.27,H05-1,eligibility-review
+H05,rejections,3,KiDS_192.51_3.22,,eligibility-review
+H05,rejections,4,KiDS_347.97_-28.93,,eligibility-review
+H05,rejections,5,KiDS_170.58_3.90,,eligibility-review
+H05,rejections,6,KiDS_53.98_-34.83,,eligibility-review
+H05,rejections,7,KiDS_213.42_-2.19,,eligibility-review
+H05,rejections,8,KiDS_51.72_-35.52,,eligibility-review
+H05,rejections,9,KiDS_226.33_1.81,,eligibility-review
+H05,rejections,10,KiDS_347.06_-28.18,,eligibility-review
+H05,rejections,11,KiDS_23.44_-29.69,,eligibility-review
+H05,rejections,12,KiDS_42.95_-30.11,,eligibility-review
+H05,rejections,13,KiDS_50.81_-29.05,,eligibility-review
+H05,rejections,14,KiDS_190.47_2.74,,eligibility-review
+H05,rejections,15,KiDS_10.55_-31.65,,eligibility-review
+H05,rejections,16,KiDS_183.85_3.31,,eligibility-review
+H05,rejections,17,KiDS_224.35_2.33,,eligibility-review
+H05,rejections,18,KiDS_226.08_1.76,,eligibility-review
+H05,rejections,19,KiDS_191.23_2.30,,eligibility-review
+H05,rejections,20,KiDS_189.95_0.04,,eligibility-review
+H05,rejections,21,KiDS_346.30_-29.81,,eligibility-review
+H05,rejections,22,KiDS_214.81_3.12,,eligibility-review
+H05,rejections,23,KiDS_8.78_-28.05,H05-2,eligibility-review
+H06,rejections,0,AGC 226721,,eligibility-review
+H06,rejections,1,AGC 258576,,eligibility-review
+H06,rejections,2,AGC 238961,,eligibility-review
+H06,rejections,3,AGC 103435,H06-1,eligibility-review
+H06,rejections,4,AGC 198477,,eligibility-review
+H06,rejections,5,AGC 121790,,eligibility-review
+H06,rejections,6,AGC 219199,,eligibility-review
+H06,rejections,7,AGC 238984,,eligibility-review
+H06,rejections,8,AGC 198540,,eligibility-review
+H06,rejections,9,AGC 114905,H06-2,eligibility-review
+H06,rejections,10,AGC 189096,,eligibility-review
+H06,rejections,11,AGC 242019,,eligibility-review
+H07,rejections,0,VCC 615,,no-measurement
+H07,rejections,1,NGC 1052-DF4,,no-measurement
+H07,rejections,2,NGC 5846-UDG 1,,no-measurement
+H07,rejections,3,FCC 224,,no-measurement
+H07,rejections,4,DF-44,,no-measurement
+H07,rejections,5,UDG 9,,no-measurement
+H07,rejections,6,NGC 1052-DF2,,no-measurement
+H09,predictions,0,Coma-B122,H09-1,
+H12,predictions,0,AGC 114905,,
+H12,rejections,0,NGC 1052-DF4,,no-measurement
+H12,rejections,1,NGC 1052-DF2,,no-measurement
+H13,predictions,0,NGC 1052-DF2,,
+H13,predictions,1,NGC 1052-DF2,,
+H13,predictions,2,NGC 1052-DF2,,
+H13,predictions,3,NGC 1052-DF2,,
+H13,predictions,4,NGC 1052-DF4,,
+H13,predictions,5,NGC 1052-DF4,,
+H13,predictions,6,NGC 1052-DF7,,
+H17,rejections,0,OGS1,,no-measurement
+H17,rejections,1,Yagi392,,no-measurement
+H17,rejections,2,PUDG-R15,,no-measurement
+H17,rejections,3,PUDG-R24,,no-measurement
+H17,rejections,4,Yagi090,,no-measurement
+H17,rejections,5,UDG32,,no-measurement
+H17,rejections,6,GMP2552,,no-measurement
+H17,rejections,7,GMP2673,,no-measurement
+H20,rejections,0,NGC 1052-DF2,,eligibility-review
+H20,rejections,1,NGC 1052-DF4,,eligibility-review

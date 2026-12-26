@@ -1,0 +1,17 @@
+paper,target,field,source,decision,reason
+H04,AGC 748816,distance_mpc,p5 Table 1 column 3,confirmed on visual review,87.2 ± 2.2 Mpc on paired lines
+H04,AGC 110319,distance_mpc,p5 Table 1 column 3,confirmed on visual review,69.9 ± 2.3 Mpc on paired lines
+H04,AGC 110319,stellar_mass_solar,p5 Table 1 column 6,confirmed on visual review,8.50 ± 0.04 dex on paired lines
+H04,AGC 748816,stellar_mass_solar,p5 Table 1 column 6,confirmed on visual review,7.59 ± 0.03 dex on paired lines. Model quote still unlocated
+H04,AGC 748816,stellar_mass_solar,p5 Table 1,verify evidence,7.59 log solar masses consistent with rounded 39 million. Model quote unlocated
+H04,both,effective_radius_kpc,p4,secondary,Published sizes quoted from earlier studies
+H05,KiDS candidates,eligibility,p8 Table 1,review rejection,Author classification and rows supported. Do not automatically approve other rows
+H06,FRIDA,eligibility,p5 Table 2,review rejection,Adopted distances supported. HI sizes and HI masses must stay excluded
+H09,Coma-B122,eligibility,abstract and discussion,include by author definition,Central brightness caveat. Do not assume every operational definition includes it
+H12,AGC 114905,distance_mpc,p2,secondary,76 ± 5 Mpc cited in background. Not an independent observation by this study
+H13,DF2 and DF4,distance_mpc,p1,alternative hypothesis,Approximate 13 Mpc is a debated suggestion for both galaxies. Do not use it as a default
+H13,DF2,distance_mpc,pp1–2,secondary,TRGB 21.7 ± 1.2 Mpc supported across page boundary but automatic quote unlocated
+H13,DF2,distance_mpc,p2,secondary,16.2 Mpc has separate statistical 1.3 and systematic 1.7 Mpc errors. Keep separate
+H13,DF2,distance_mpc,p2,check attribution,19.1 ± 4.3 Mpc inferred from preceding discussion. Verify original analysis before use
+H13,DF4,distance_mpc,p2,secondary,20.0 ± 1.6 Mpc literature TRGB estimate
+H13,DF7,stellar_mass_solar,p9,secondary,Log stellar mass 7.02 from literature. The main target LEDA has a different mass and fraction

@@ -316,7 +316,7 @@ streamlit run app.py
 ```
 
 - **Board layout.** Laid out like a classic forum: a site header with a nav strip, a breadcrumb, a board index of the largest constellations and clusters in the selection, each section in a ruled board under an ink category bar, and a statistics box with quality flags, record holders and the last build at the foot of every page.
-- **3D map.** The 525 galaxies with a sky position and distance, colored by dark-matter fraction, completeness, distance or cluster. The radial axis is scaled as √distance so that nearby and distant galaxies are visible together; read distances from the catalogue columns, not the plot axes.
+- **3D map.** The 525 galaxies with a sky position and distance, colored by dark-matter fraction, completeness, distance or cluster. The compressed view uses √distance and caps the outer 2% of radii. Switch to linear mode for equal axis scales in Mpc and no clipping. Grey points on the dark matter map have no reported fraction.
 - **Filtering and table.** Filter by constellation, cluster, minimum completeness and quality flag, and page through the selection 10, 50 or 100 objects at a time.
 - **Analytics.** Stellar mass and effective radius distributions, plus a mass–radius scatter plot colored by completeness, all computed on the filtered selection.
 - **Export.** Download the filtered selection as CSV.
@@ -325,6 +325,23 @@ streamlit run app.py
 - **Papers mentioning a galaxy.** Pick a galaxy from the (filtered) catalogue to find the papers whose text names it.
 
 The dashboard keeps one paper library open for as long as it runs, so the search index, the vector memory and the embedding client are opened once rather than on every search. The links remembered for related papers are forgotten when the paper index changes. [docs/interface.md](docs/interface.md) describes the layout, the graph's styling, the theme tokens and what the Streamlit version does not do.
+
+### Review measurements
+
+Open **Data Table → Measurement review**. The historical release only carries galaxy-level paper lists. Its 32 pilot comparisons require an exact match on galaxy name, source version and saved catalogue value. Comparison values do not establish the source chosen by the old merge. The AGC 114905 history separates 13 selected distance values, assumptions and model fits from nine papers. The final entry matches the 68 Mpc catalogue value numerically. No automated choice between methods is implied.
+
+A new build with measurement_provenance.jsonl offers three review queues. Choose **Conflicts**, **Held** or **All measurements**. The inspector shows the selected value, alternatives, methods, evidence and links. The dashboard checks row identity, cited sources, candidate counts, claim values and selected numbers before enabling screened export. This consistency test cannot validate an author's interpretation or replace inspection of the paper.
+
+- **Screened galaxy CSV** has one row per filtered galaxy and separate status and source fields per measurement. Held and missing cells have distinct statuses. The screen checks common unit scales, base-ten masses, percentages and sexagesimal coordinates independently. Unsupported conversions require review. Usable fields counts provisional cells. Derived cluster labels and completeness flags are omitted.
+- **Field decisions CSV** explains exclusions. A missing automated uncertainty match can mean a wrapped table row. Consult the paper.
+- **Download unscreened filtered CSV** retains the original selections. The map and analytics also use those selections.
+
+To export an offline inspection report, run the following from the repository root with the saved run folders you have available. Omit the folders to compare archived records only. The HTML is self-contained except for links to the papers. The second command verifies source anchors against versioned PDFs named by their arXiv IDs.
+
+```sh
+python -m validation.export_review review.html output/holdout-01 output/pilot-02
+python validation/check_distance_review.py papers
+```
 
 ### Gallery
 

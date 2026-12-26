@@ -170,3 +170,7 @@ Replays verify the complete parsed input hash and character cap before
 applying current validation to accepted and rejected proposals. They do not
 reorder candidates to infer merge winners. Score the original and replay
 directories individually. Keep post-run adjustments separate from live results.
+
+## Independent evaluation
+
+See the [20-paper study](independent/README.md), [results](independent/results.md) and [review decisions](independent/adjudication.csv).

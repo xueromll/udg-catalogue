@@ -1,0 +1,43 @@
+paper,slot,galaxy,field,reference_status,reference,lower,upper,predictions,indices,origins,methods,evidence,status,tp,fp,fn
+H04,H04-1,AGC 748816,ra,reported,21.986600,21.9865995,21.9866005,[21.9866],"[""0""]",observed,H I flux-weighted centroid,located,match,1,0,0
+H04,H04-1,AGC 748816,dec,reported,14.502400,14.5023995,14.5024005,[14.5024],"[""0""]",observed,H I flux-weighted centroid,located,match,1,0,0
+H04,H04-1,AGC 748816,distance_mpc,reported,87.2,87.15,87.25,[87.2],"[""0""]",assumed,ALFALFA distance,located,match,1,0,0
+H04,H04-1,AGC 748816,effective_radius_kpc,reported,3.4,3.35,3.45,[3.4],"[""0""]",assumed,published photometric analysis,located,match,1,0,0
+H04,H04-1,AGC 748816,stellar_mass_solar,reported,38904514.49942806010937037029,38459178.20453535668865094063,39355007.54557774627020826875,[39000000.0],"[""0""]",derived,MLCR,unlocated,match,1,0,0
+H04,H04-1,AGC 748816,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0
+H04,H04-2,AGC 110319,ra,reported,21.319300,21.3192995,21.3193005,[21.3193],"[""1""]",observed,H I flux-weighted centroid,located,match,1,0,0
+H04,H04-2,AGC 110319,dec,reported,14.148200,14.1481995,14.1482005,[14.1482],"[""1""]",observed,H I flux-weighted centroid,located,match,1,0,0
+H04,H04-2,AGC 110319,distance_mpc,reported,69.9,69.85,69.95,[69.9],"[""1""]",assumed,ALFALFA distance,located,match,1,0,0
+H04,H04-2,AGC 110319,effective_radius_kpc,reported,2.7,2.65,2.75,[2.7],"[""1""]",assumed,published photometric analysis,located,match,1,0,0
+H04,H04-2,AGC 110319,stellar_mass_solar,reported,316227766.0168379331998893544,312607936.7123954968344121897,319889510.9691398010478611248,[316227766.0168379],"[""1""]",derived,MLCR,located,match,1,0,0
+H04,H04-2,AGC 110319,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0
+H05,H05-1,KiDS_7.98_-33.27,ra,reported,7.9805,7.98045,7.98055,[],[],,,,missing,0,0,1
+H05,H05-1,KiDS_7.98_-33.27,dec,reported,-33.2661,-33.26615,-33.26605,[],[],,,,missing,0,0,1
+H05,H05-1,KiDS_7.98_-33.27,distance_mpc,reported,25.10,25.095,25.105,[],[],,,,missing,0,0,1
+H05,H05-1,KiDS_7.98_-33.27,effective_radius_kpc,reported,1.86,1.855,1.865,[],[],,,,missing,0,0,1
+H05,H05-1,KiDS_7.98_-33.27,stellar_mass_solar,reported,316227766.0168379331998893544,312607936.7123954968344121897,319889510.9691398010478611248,[],[],,,,missing,0,0,1
+H05,H05-1,KiDS_7.98_-33.27,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0
+H05,H05-2,KiDS_8.78_-28.05,ra,reported,8.7793,8.77925,8.77935,[],[],,,,missing,0,0,1
+H05,H05-2,KiDS_8.78_-28.05,dec,reported,-28.0503,-28.05035,-28.05025,[],[],,,,missing,0,0,1
+H05,H05-2,KiDS_8.78_-28.05,distance_mpc,reported,26.40,26.395,26.405,[],[],,,,missing,0,0,1
+H05,H05-2,KiDS_8.78_-28.05,effective_radius_kpc,reported,2.08,2.075,2.085,[],[],,,,missing,0,0,1
+H05,H05-2,KiDS_8.78_-28.05,stellar_mass_solar,reported,60255958.60743577469713029657,59566214.35290104605097982825,60953689.72401691603903653333,[],[],,,,missing,0,0,1
+H05,H05-2,KiDS_8.78_-28.05,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-1,AGC 103435,ra,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-1,AGC 103435,dec,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-1,AGC 103435,distance_mpc,reported,28.5,28.45,28.55,[],[],,,,missing,0,0,1
+H06,H06-1,AGC 103435,effective_radius_kpc,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-1,AGC 103435,stellar_mass_solar,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-1,AGC 103435,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-2,AGC 114905,ra,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-2,AGC 114905,dec,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-2,AGC 114905,distance_mpc,reported,75.7,75.65,75.75,[],[],,,,missing,0,0,1
+H06,H06-2,AGC 114905,effective_radius_kpc,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-2,AGC 114905,stellar_mass_solar,absent,,,,[],[],,,,blank,0,0,0
+H06,H06-2,AGC 114905,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0
+H09,H09-1,Coma-B122,ra,reported,196.09277,196.092765,196.092775,[196.09277],"[""0""]",observed,,located,match,1,0,0
+H09,H09-1,Coma-B122,dec,reported,28.76435,28.764345,28.764355,[28.76435],"[""0""]",observed,,located,match,1,0,0
+H09,H09-1,Coma-B122,distance_mpc,reported,100,99.5,100.5,[100],"[""0""]",assumed,,located,match,1,0,0
+H09,H09-1,Coma-B122,effective_radius_kpc,reported,3.20,3.195,3.205,[3.2],"[""0""]",fitted,GALFIT Sérsic profile,located,match,1,0,0
+H09,H09-1,Coma-B122,stellar_mass_solar,reported,104712854.8050899533464502032,103514216.6679343817275623473,105925372.5177288878809280373,[104712854.8],"[""0""]",derived,pPXF SSP fitting,located,match,1,0,0
+H09,H09-1,Coma-B122,dark_matter_fraction,absent,,,,[],[],,,,blank,0,0,0

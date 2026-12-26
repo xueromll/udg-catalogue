@@ -16,7 +16,6 @@ from sci_etl_core.processors import (
     QualityFlagStep,
     TableLayoutStep,
 )
-
 from udg_catalogue.astrometry import (
     UNKNOWN_CONSTELLATION,
     CartesianDistanceFeatures,
@@ -25,8 +24,9 @@ from udg_catalogue.astrometry import (
     SkyPositionMatcher,
 )
 from udg_catalogue.config import KEY_COLUMN, MEASUREMENT_FIELDS, CatalogueConfig
-from udg_catalogue.provenance import ROW_ID, TracedMerge
 from udg_catalogue.naming import AliasKeyStep, GalaxyNameNormalizer
+from udg_catalogue.provenance import ROW_ID, TracedMerge
+from udg_catalogue.screening import write_screened
 
 NORMALIZED_KEY_COLUMN = "_norm_key"
 INTERNAL_COLUMN_PREFIX = "_"
@@ -90,7 +90,10 @@ def _merge_step(config: CatalogueConfig, source_column: str) -> DeduplicationSte
 
 
 def build_catalogue_chain(
-    config: CatalogueConfig, normalizer: KeyNormalizer | None = None, *, traced_merge: TracedMerge | None = None
+    config: CatalogueConfig,
+    normalizer: KeyNormalizer | None = None,
+    *,
+    traced_merge: TracedMerge | None = None,
 ) -> ProcessorChain:
     """Merge the raw rows into one row per galaxy, listing the papers each galaxy's rows came from.
 
@@ -199,13 +202,18 @@ def build_sorted_catalogue(
     catalogue = build_catalogue_chain(config, normalizer, traced_merge=trace).process(raw)
     destination.parent.mkdir(parents=True, exist_ok=True)
     sidecar = destination.with_name("measurement_provenance.jsonl")
+    screened = destination.with_name("screened_measurements.csv")
+    pending = screened.with_suffix(".csv.tmp")
     staging = sidecar.with_suffix(".jsonl.tmp")
     try:
         trace.write(catalogue, staging)
+        write_screened(staging, pending)
         write_catalogue(catalogue, destination)
         staging.replace(sidecar)
+        pending.replace(screened)
     finally:
         staging.unlink(missing_ok=True)
+        pending.unlink(missing_ok=True)
     for line in describe_catalogue(catalogue):
         log(line)
     log(f"Sorted catalogue written to {destination}")

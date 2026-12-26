@@ -13,7 +13,6 @@ from sci_etl_core import SearchQueryError
 from sci_etl_core.discovery import DiscoveryResult, Facet
 from sci_etl_core.embeddings import AsyncEmbedder
 from sci_etl_core.search import DiscoveryGraph, SearchDocument, filter_graph
-
 from udg_catalogue import __version__
 from udg_catalogue.config import (
     DEFAULT_CONFIG_PATH,
@@ -48,7 +47,12 @@ from udg_catalogue.ui.chips import (
     status_html,
     status_line,
 )
-from udg_catalogue.ui.facets import facet_groups, overview_facets, selection_filters, toggled
+from udg_catalogue.ui.facets import (
+    facet_groups,
+    overview_facets,
+    selection_filters,
+    toggled,
+)
 from udg_catalogue.ui.forum import (
     SITE_NAME,
     board_html,
@@ -83,6 +87,16 @@ from udg_catalogue.ui.inspector import (
     paper_card,
     rejections_for,
     stamp_html,
+)
+from udg_catalogue.ui.review import (
+    analysis_table,
+    candidates,
+    decisions,
+    distance_history,
+    pilot_comparisons,
+    read_groups,
+    source_url,
+    sources,
 )
 from udg_catalogue.ui.theme import style_tag
 
@@ -306,7 +320,17 @@ def sidebar_filters(catalogue: pd.DataFrame) -> tuple[str, str | int, float, str
 def render_map(filtered: pd.DataFrame) -> None:
     with st.expander("3D galaxy distribution", expanded=True):
         color_label = st.selectbox("Select color mapping parameter:", list(COLOR_OPTIONS))
-        map_frame = prepare_map_frame(filtered)
+        linear = st.toggle(
+            "Linear distance scale",
+            value=False,
+            help="Use catalogue distances in Mpc with equal axis scales and no clipping.",
+        )
+        st.caption(
+            "Linear radius in Mpc. All positions are shown at their catalogue distances."
+            if linear
+            else "Compressed view. Radius uses the square root of distance and is capped at the 98th percentile. Hover for catalogue distances."
+        )
+        map_frame = prepare_map_frame(filtered, linear=linear)
         if map_frame.empty:
             html(quiet_html("No galaxy in the selection has a position and a distance to map."))
             return
@@ -317,11 +341,170 @@ def render_map(filtered: pd.DataFrame) -> None:
             color_column = "cluster_label"
         elif color_column == "dark_matter_fraction":
             color_range = (0.0, 1.0)
+            measured = map_frame[color_column].count()
+            st.caption(
+                f"{measured} reported fractions · {len(map_frame) - measured} missing (grey). Zero stays on the colour scale."
+            )
         elif color_column == "distance_mpc":
             color_range = (map_frame["distance_mpc"].min(), map_frame["distance_mpc"].quantile(0.99))
-        figure = build_3d_figure(map_frame, color_column=color_column, color_label=color_label, color_range=color_range)
-        html(status_html(f"{len(map_frame):,} galaxies with a position and a distance · colour {color_label}"))
-        st.plotly_chart(charts.restyle_map(figure), width="stretch", theme=None, config=PLOTLY_CONFIG)
+        figure = build_3d_figure(
+            map_frame, color_column=color_column, color_label=color_label, color_range=color_range
+        )
+        html(
+            status_html(f"{len(map_frame):,} galaxies with a position and a distance · colour {color_label}")
+        )
+        st.plotly_chart(
+            charts.restyle_map(figure, compress=not linear), width="stretch", theme=None, config=PLOTLY_CONFIG
+        )
+
+
+@st.cache_data(show_spinner=False)
+def evidence_index(catalogue, path, modified_ns):
+    return read_groups(catalogue, path)
+
+
+def render_review(config, catalogue, filtered):
+    st.subheader("Measurement review")
+    path = config.paths.sorted_catalogue.with_name("measurement_provenance.jsonl")
+    if not path.is_file():
+        st.info(
+            "This catalogue lists papers per galaxy. Individual values have no attached evidence, so screened export is unavailable."
+        )
+        try:
+            checks = pilot_comparisons(catalogue)
+            visible = set(filtered[KEY_COLUMN])
+            checks = [r for r in checks if r["galaxy"] in visible]
+        except (OSError, ValueError, KeyError):
+            checks = []
+            st.caption("Pilot comparisons unavailable. Check the local review files.")
+        if checks:
+            st.caption("Pilot comparisons cover selected papers only. Other sources may explain differences.")
+            labels = {f"{r['comparison']} · {r['galaxy']} · {r['field']} · {r['source']}": r for r in checks}
+            check = labels[st.selectbox("Compare with a reviewed paper", list(labels))]
+            left, right = st.columns(2)
+            left.metric("Catalogue value", str(check["catalogue_value"]))
+            right.metric("Reported in paper", f"{check['paper_value']} {check['unit']}")
+            st.text(check["context"])
+            st.caption(check["location"])
+            st.link_button("Read " + check["source"], check["article"])
+            st.download_button(
+                "Download filtered pilot comparisons",
+                pd.DataFrame(checks).to_csv(index=False).encode("utf-8"),
+                "pilot_comparisons.csv",
+                "text/csv",
+            )
+        history = distance_history(filtered)
+        if history:
+            with st.expander("Distance history · AGC 114905 · selected estimates"):
+                st.caption(
+                    "These papers reuse measurements and fit different models. Matching a number does not identify the source chosen by the historical merge."
+                )
+                detail = pd.DataFrame(history)
+                st.table(
+                    detail[["distance_mpc", "error_mpc", "role", "record_id", "page"]].rename(
+                        columns={
+                            "distance_mpc": "Mpc",
+                            "error_mpc": "± Mpc",
+                            "role": "Use",
+                            "record_id": "Paper",
+                            "page": "Page",
+                        }
+                    )
+                )
+                options = {
+                    f"{i['record_id']} · {i['location']} · {i['distance_mpc']} Mpc": i for i in history
+                }
+                record = options[
+                    st.selectbox("Check distance assumptions", list(options), index=len(options) - 1)
+                ]
+                st.text(record["context"])
+                st.link_button("Read the cited PDF page", record["pdf"])
+                st.download_button(
+                    "Download distance history",
+                    detail.to_csv(index=False).encode("utf-8"),
+                    "distance_review.csv",
+                    "text/csv",
+                )
+        selected = st.selectbox(
+            "Browse galaxy sources",
+            filtered.index.tolist(),
+            format_func=lambda i: f"{filtered.at[i, KEY_COLUMN]} · row {i + 1}",
+        )
+        ids = sources(filtered.loc[selected])
+        links = [dict(paper=i, article=source_url(i)) for i in ids]
+        if links:
+            with st.expander(f"Source papers for this galaxy ({len(ids)})"):
+                for link in links:
+                    if link["article"]:
+                        st.markdown(f"[{link['paper']}]({link['article']})")
+                    else:
+                        st.text(link["paper"])
+        else:
+            st.caption("No source papers recorded.")
+        return
+    try:
+        groups = evidence_index(catalogue, path, path.stat().st_mtime_ns)
+        frame = decisions(groups, filtered)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+        st.error(
+            "The evidence file does not match this catalogue. Rebuild both files together before reviewing measurements."
+        )
+        return
+    if frame.empty:
+        st.info("No measurements in this selection.")
+        return
+    held = frame.decision.eq("hold")
+    disputed = frame.reasons.str.contains("conflicting-values")
+    st.caption(
+        f"{len(frame)} measured fields · {held.sum()} held for review · {disputed.sum()} with conflicting values"
+    )
+    wide, long = st.columns(2)
+    wide.download_button(
+        "Screened galaxy CSV",
+        analysis_table(filtered, frame).to_csv(index=False).encode("utf-8"),
+        "screened_galaxies.csv",
+        "text/csv",
+    )
+    long.download_button(
+        "Field decisions CSV",
+        frame.to_csv(index=False).encode("utf-8"),
+        "screened_measurements.csv",
+        "text/csv",
+    )
+    st.caption("The galaxy CSV leaves held values blank and identifies the source of each provisional number. Field decisions explain exclusions. Provisional values still need scientific review.")
+    mode = st.radio(
+        "Review queue",
+        ["Conflicts", "Held", "All measurements"],
+        index=0 if disputed.any() else 1 if held.any() else 2,
+        horizontal=True,
+    )
+    subset = frame[disputed] if mode == "Conflicts" else frame[held] if mode == "Held" else frame
+    if subset.empty:
+        st.info("No entries in this queue.")
+        return
+    labels = {f"{r.galaxy_name} · {r.field} · row {r.catalogue_row}": r for r in subset.itertuples()}
+    choice = st.selectbox("Inspect a measurement", list(labels))
+    row = labels[choice]
+    if row.reasons:
+        st.warning("Held for review — " + row.reasons.replace("-", " "))
+    items = groups[row.catalogue_row, row.field]
+    st.dataframe(candidates(items), hide_index=True, width="stretch")
+    for item in items:
+        ev = item["evidence"]
+        title = "Catalogue" if item["selected"] else "Alternative"
+        with st.expander(
+            f"{title} · {item['value']} {item['unit']} · {item['record_id'] or 'source unknown'}",
+            expanded=item["selected"],
+        ):
+            url = source_url(item["record_id"] or "")
+            if url:
+                st.link_button("Open paper on arXiv", url)
+            if ev["status"] == "located":
+                st.code(ev["claim"]["quote"], language=None, wrap_lines=True)
+            else:
+                st.caption("No verified source passage. Check the paper before using this value.")
+            if ev.get("conversion"):
+                st.text("Conversion · " + ev["conversion"])
 
 
 def render_table(filtered: pd.DataFrame) -> None:
@@ -601,7 +784,7 @@ def main() -> None:
         filtered = filter_catalogue(catalogue, *sidebar_filters(catalogue))
         html(status_html(f"{len(filtered):,} of {len(catalogue):,} galaxies"))
         st.download_button(
-            label="Download filtered CSV",
+            label="Download unscreened filtered CSV",
             data=filtered.to_csv(index=False).encode("utf-8"),
             file_name="filtered_udg_database.csv",
             mime="text/csv",
@@ -621,6 +804,7 @@ def main() -> None:
             html(quiet_html("No galaxy matches the catalogue filters. Widen them in the sidebar."))
         elif view_mode == TABLE_VIEW:
             render_table(filtered)
+            render_review(config,catalogue,filtered)
         else:
             render_analytics(filtered)
     render_stats(config, catalogue, filtered)

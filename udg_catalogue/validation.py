@@ -12,7 +12,6 @@ from sci_etl_core.processors import (
     ValidationResult,
     Violation,
 )
-
 from udg_catalogue.config import (
     KEY_COLUMN,
     MEASUREMENT_FIELDS,
@@ -55,7 +54,9 @@ class HasAnyMeasurement(RecordValidator):
     """
 
     def __init__(
-        self, physical_fields: Iterable[str] = PHYSICAL_FIELDS, position_fields: Iterable[str] = POSITION_FIELDS
+        self,
+        physical_fields: Iterable[str] = PHYSICAL_FIELDS,
+        position_fields: Iterable[str] = POSITION_FIELDS,
     ) -> None:
         self._physical_fields = tuple(physical_fields)
         self._position_fields = tuple(position_fields)
@@ -67,7 +68,9 @@ class HasAnyMeasurement(RecordValidator):
 
 
 def _violation(code: str, field: str | None, message: str) -> ValidationResult:
-    return ValidationResult(violations=(Violation(code=code, field=field, severity="error", message=message),))
+    return ValidationResult(
+        violations=(Violation(code=code, field=field, severity="error", message=message),)
+    )
 
 
 class GalaxyValidator(RecordValidator):
@@ -108,14 +111,18 @@ class GalaxyValidator(RecordValidator):
             )
         for keyword, validator in self._keyword_validators.items():
             if not validator.is_valid(record):
-                return _violation("simulation-keyword", KEY_COLUMN, f"name matches simulation keyword {keyword!r}")
+                return _violation(
+                    "simulation-keyword", KEY_COLUMN, f"name matches simulation keyword {keyword!r}"
+                )
         for field, (low, high) in self._measurement_ranges.items():
             violation = self._range_violation(field, record.get(field), low, high)
             if violation is not None:
                 return violation
         if not self._has_measurement.is_valid(record):
             return _violation(
-                "no-measurement", None, "no measurements (every physical field is null and the position is incomplete)"
+                "no-measurement",
+                None,
+                "no measurements (every physical field is null and the position is incomplete)",
             )
         return ValidationResult()
 
@@ -192,11 +199,15 @@ def group_member(tables, name: str, statement: str, eligibility: dict) -> bool:
     if not _SAMPLE.search(statement) or _MIXED.search(statement) or not _UDG.search(statement):
         return False
     if not re.search(
-        r"\bour sample (?:consists of|comprises|contains only|is composed of|is made up of)\b", statement, re.I
+        r"\bour sample (?:consists of|comprises|contains only|is composed of|is made up of)\b",
+        statement,
+        re.I,
     ):
         return False
     matches = [
-        (caption, rows) for caption, rows in tables if re.match(re.escape(table.strip()) + r"[.:]", caption, re.I)
+        (caption, rows)
+        for caption, rows in tables
+        if re.match(re.escape(table.strip()) + r"[.:]", caption, re.I)
     ]
     if len(matches) != 1:
         return False
@@ -213,6 +224,79 @@ def group_member(tables, name: str, statement: str, eligibility: dict) -> bool:
     return any(
         not _DISQUALIFY.search(line) and (line == quoted or line.startswith(quoted + " "))
         for line in _logical_rows(rows)
+    )
+
+
+def counted_member(tables, name, sentences, eligibility):
+    """Bind a complete sample statement to one caption and an independently counted set of rows."""
+    if len(sentences) != 1:
+        return False
+    sentence = " ".join(sentences[0].split())
+    if sentence != " ".join(fold(eligibility["quote"]).split()):
+        return False
+    candidates = re.fullmatch(
+        r"The final sample consists of (\d+) UDGs(?:, including (\d+) field systems and "
+        r"(\d+) UDGs associated with galaxy groups or clusters)?[.]?",
+        sentence,
+        re.I,
+    )
+    survey = re.fullmatch(
+        r"[A-Z][A-Z0-9-]{2,} comprises (?:deep, high-resolution )?H i observations of "
+        r"(\d+) (?:isolated )?(?:gas-rich )?UDGs(?: obtained with the [\w -]+ interferometers)?[.]?",
+        sentence,
+    )
+    if candidates and eligibility["status"] == "candidate":
+        count = int(candidates[1])
+        if candidates[2] and int(candidates[2]) + int(candidates[3]) != count:
+            return False
+        caption_pattern = rf"(?:[\w -]+ of )?the {count} (?:high-quality )?UDG candidates(?: in [\w-]+)?[.]?"
+    elif survey and eligibility["status"] == "udg":
+        count = int(survey[1])
+        caption_pattern = r"H i properties of our galaxy sample[.]?"
+    else:
+        return False
+    table = eligibility.get("table")
+    member = eligibility.get("member_quote")
+    if not isinstance(table, str) or not isinstance(member, str) or not re.fullmatch(r"Table \d+", table):
+        return False
+    captions = [
+        (cap, rows)
+        for cap, rows in tables
+        if re.match(re.escape(table) + r"[.:] ", cap)
+        and not re.match(re.escape(table) + r"[.] (?:In |While |We )", cap)
+    ]
+    if len(captions) != 1:
+        return False
+    caption, rows = captions[0]
+    if (
+        not re.fullmatch(caption_pattern, caption[len(table) + 2 :], re.I)
+        or _DISQUALIFY.search(caption)
+        or re.search(r"\b(?:mixed|subset|except|interlopers?|other|possible contaminants)\b", caption, re.I)
+    ):
+        return False
+    designation = re.fullmatch(r"([A-Za-z]+[ _-])[+-]?\d[\d._+-]*", name)
+    if not designation:
+        return False
+    pattern = re.compile(r"(" + re.escape(designation[1]) + r"[+-]?\d[\d._+-]*)[∗*†‡]* [+-]?\d")
+    # Count the whole table. Filtering by the requested prefix first can hide
+    # comparison objects or a duplicate row from another catalogue.
+    members = []
+    for line in _logical_rows(rows):
+        if _DISQUALIFY.search(line) or re.search(
+            r"\b(?:interlopers?|contaminants?|nonmembers?)\b", line, re.I
+        ):
+            return False
+        if not members and re.fullmatch(r"(?:Name|ID) [A-Za-z].*|(?:\[[^\]]+\] *)+|(?:\([^)]+\) *)+", line):
+            continue
+        match = pattern.match(line)
+        if not match:
+            return False
+        members.append((match[1], line))
+    quoted = " ".join(fold(member).split())
+    return (
+        len(members) == len({key for key, _ in members}) == count
+        and re.match(re.escape(name) + r"[∗*†‡]* [+-]?\d", quoted) is not None
+        and any(key == name and (line == quoted or line.startswith(quoted + " ")) for key, line in members)
     )
 
 
@@ -248,12 +332,17 @@ class ExtractionValidator(GalaxyValidator):
         target = compact(quote)
         matches = [part for part, joined in self.sentences if target and target in joined]
         if not matches:
-            return _violation("eligibility-unlocated", "eligibility", "classification quote missing from input")
+            return _violation(
+                "eligibility-unlocated", "eligibility", "classification quote missing from input"
+            )
         name = fold(str(record[KEY_COLUMN]).strip())
         quote = " ".join(quote.split())
         designation = _designation(name)
         direct = designation.search(quote) and _UDG.search(designation.sub(" ", quote))
-        group = group_member(self.tables, name, quote, eligibility) and not any(_MIXED.search(part) for part in matches)
+        group = group_member(self.tables, name, quote, eligibility) and not any(
+            _MIXED.search(part) for part in matches
+        )
+        group = group or counted_member(self.tables, name, matches, eligibility)
         if (
             len(sentence_bounds(quote)) != 1
             or not (direct or group)

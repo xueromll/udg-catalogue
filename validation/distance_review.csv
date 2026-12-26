@@ -1,0 +1,14 @@
+galaxy,record_id,page,location,distance_mpc,error_mpc,role,context,anchor,pdf_sha256
+AGC 114905,1703.05293v2,6,Table 1,76,5,Flow model,ALFALFA flow distance. Table note gives the peculiar velocity allowance.,114905 21.3271 7.3603 5435 27±3 0.96±0.04 76,625214e509f64ecefa1f8d17c897fcc3e1163d299430670903c12c53c6c66c51
+AGC 114905,1909.01363v2,3,Table 1,76,5,Adopted,Reuses Leisman et al. (2017).,AGC 114905 76 33,f7b81a420abd94bb2d3a5c95ab1b9d42b844367f88e2df6177dc18a624c82917
+AGC 114905,2004.14392v2,6,Table 1,76,5,Adopted,Sample distance. The adjacent scale length is not the effective radius.,114905 01:25:18.60 +07:21:41.11 5435 76,0caceaf333fe81e2551fb93e2f50b8b40ae8f498b22cd7533a20af7c4f1df974
+AGC 114905,2101.01753v1,7,Table 3,76,,Tabulated,H I properties. Only the central distance is recorded here.,114905 76 5429.4,5a5f672f49517c8e0497486abde345e10e19bc4d09a5de12864da5e9970740be
+AGC 114905,2112.00017v3,2,Observations,76,5,Adopted,Flow distance also used to centre the fitting prior on p. 6.,76 ± 5 Mpc,8290619d6d274402d102ff78cac3fb97e160eb85c0c6bf1006c7a83b35ab6de3
+AGC 114905,2112.00017v3,7,Case 1,67,1,Model fit,Halo fit with a concentration prior. The distance approaches a prior boundary.,67 ± 1) Mpc,8290619d6d274402d102ff78cac3fb97e160eb85c0c6bf1006c7a83b35ab6de3
+AGC 114905,2112.00017v3,7,Case 2,73,4,Model fit,Alternative halo fit to the same galaxy.,73 ± 4 Mpc,8290619d6d274402d102ff78cac3fb97e160eb85c0c6bf1006c7a83b35ab6de3
+AGC 114905,2112.00017v3,9,MOND fit,66,,Model fit,"Approximate lower-bound result, conditional on the adopted priors.",66 Mpc,8290619d6d274402d102ff78cac3fb97e160eb85c0c6bf1006c7a83b35ab6de3
+AGC 114905,2204.05981v2,15,Table 3,67,1,Adopted,Uses the 67 Mpc solution and mentions the alternative 76 Mpc in the note.,114905 5435 67 ± 1,c3130f52008b7fbf5b8e402844ed1665c1cd119c464768675492cdd3114cd81a
+AGC 114905,2311.07240v1,3,Table 1,76,,Tabulated,Global properties table. No independent measurement inferred.,114905 21.3271 7.3603 76,79a6df14d00d07b5c2b8f1805cba1d4dca544fe71280a5aa2bb40e5cfb2a7a0a
+AGC 114905,2404.06537v2,3,Distance calculation,78.7,1.5,Redshift distance,Luminosity distance assuming 150 km/s peculiar velocity uncertainty.,78.7 ± 1.5 Mpc,b4b264f63de535e43429afa1f5efb68e977c0cfabed44d0e535ca73b6cd69ade
+AGC 114905,2408.05269v1,5,Distance prior,78.7,11.8,Prior,Broader distance uncertainty adopted for the rotation-curve fit.,78.7 ± 11.8 Mpc,68380446974e0735521f78570b99ae0565b534c29c476f436f6bb470d1334d96
+AGC 114905,2408.05269v1,1,Abstract,68,13,Model fit,MOND rotation-curve fit jointly constrains distance and inclination. Numerical match to the archived value only.,68±13 Mpc,68380446974e0735521f78570b99ae0565b534c29c476f436f6bb470d1334d96

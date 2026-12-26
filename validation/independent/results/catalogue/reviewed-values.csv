@@ -1,0 +1,65 @@
+paper,arxiv_id,slot,galaxy_name,field,status,original,unit,symmetric_error,context,location,conversion,normalized
+P01,2504.02071v1,P01-1,NGC150-UDG1,distance_mpc,reported,20.9,Mpc,,"Adopted host distance, not independently measured","p. 9, NGC 150 discussion",identity,20.9
+P02,2410.18811v1,P02-1,NGC 3785 tail-tip candidate,stellar_mass_solar,reported,10^8.82 M_sun,log10(M_sun),,Colour-based M/L. Exclude the separate clump on p. 4.,"p. 5, aperture photometry",10^x,660693448.0075960065096462836
+P03,1909.01363v2,P03-1,AGC 114905,distance_mpc,reported,76 ± 5,Mpc,5,"Leisman et al. (2017), common distance uncertainty","p. 3, Table 1 row 1",identity,76
+P03,1909.01363v2,P03-1,AGC 114905,effective_radius_kpc,limit,>2,kpc,,No central effective radius assigned,"p. 2, sample selection",,
+P03,1909.01363v2,P03-2,AGC 122966,distance_mpc,reported,90 ± 5,Mpc,5,"Leisman et al. (2017), common distance uncertainty","p. 3, Table 1 row 2",identity,90
+P03,1909.01363v2,P03-2,AGC 122966,effective_radius_kpc,limit,>2,kpc,,No central effective radius assigned,"p. 2, sample selection",,
+P03,1909.01363v2,P03-3,AGC 219533,distance_mpc,reported,96 ± 5,Mpc,5,"Leisman et al. (2017), common distance uncertainty","p. 3, Table 1 row 3",identity,96
+P03,1909.01363v2,P03-3,AGC 219533,effective_radius_kpc,limit,>2,kpc,,No central effective radius assigned,"p. 2, sample selection",,
+P03,1909.01363v2,P03-4,AGC 248945,distance_mpc,reported,84 ± 5,Mpc,5,"Leisman et al. (2017), common distance uncertainty","p. 3, Table 1 row 4",identity,84
+P03,1909.01363v2,P03-4,AGC 248945,effective_radius_kpc,limit,>2,kpc,,No central effective radius assigned,"p. 2, sample selection",,
+P03,1909.01363v2,P03-5,AGC 334315,distance_mpc,reported,73 ± 5,Mpc,5,"Leisman et al. (2017), common distance uncertainty","p. 3, Table 1 row 5",identity,73
+P03,1909.01363v2,P03-5,AGC 334315,effective_radius_kpc,limit,>2,kpc,,No central effective radius assigned,"p. 2, sample selection",,
+P03,1909.01363v2,P03-6,AGC 749290,distance_mpc,reported,97 ± 5,Mpc,5,"Leisman et al. (2017), common distance uncertainty","p. 3, Table 1 row 6",identity,97
+P03,1909.01363v2,P03-6,AGC 749290,effective_radius_kpc,limit,>2,kpc,,No central effective radius assigned,"p. 2, sample selection",,
+P04,2405.13502v1,P04-1,EDwC-0854,distance_mpc,reported,72 ± 3,Mpc,3,"Cluster assumption, not a direct galaxy distance","pp. 2, 15, adopted scale",identity,72
+P04,2405.13502v1,P04-1,EDwC-0854,effective_radius_kpc,limit,≥1.5,kpc,,Class threshold only. Do not convert angular size.,"pp. 13, 16, Fig. 11 and UDG selection",,
+P04,2405.13502v1,P04-2,EDwC-0468,distance_mpc,reported,72 ± 3,Mpc,3,"Cluster assumption, not a direct galaxy distance","pp. 2, 15, adopted scale",identity,72
+P04,2405.13502v1,P04-2,EDwC-0468,effective_radius_kpc,limit,≥1.5,kpc,,Class threshold only. Do not convert angular size.,"pp. 13, 16, Fig. 11 and UDG selection",,
+P04,2405.13502v1,P04-3,EDwC-0165,distance_mpc,reported,72 ± 3,Mpc,3,"Cluster assumption, not a direct galaxy distance","pp. 2, 15, adopted scale",identity,72
+P04,2405.13502v1,P04-3,EDwC-0165,effective_radius_kpc,limit,≥1.5,kpc,,Class threshold only. Do not convert angular size.,"pp. 13, 16, Fig. 11 and UDG selection",,
+P04,2405.13502v1,P04-4,EDwC-0997,distance_mpc,reported,72 ± 3,Mpc,3,"Cluster assumption, not a direct galaxy distance","pp. 2, 15, adopted scale",identity,72
+P04,2405.13502v1,P04-4,EDwC-0997,effective_radius_kpc,limit,≥1.5,kpc,,Class threshold only. Do not convert angular size.,"pp. 13, 16, Fig. 11 and UDG selection",,
+P05,2402.04304v2,P05-1,NGC1052-DF2,effective_radius_kpc,limit,>1.5,kpc,,Shared bound. Angular radii cannot replace physical radii.,"p. 1, introduction",,
+P06,2606.05144v2,P06-1,DF2 (RCP 29),ra,reported,40.44531,deg,,Decimal sky position. Table does not specify reference frame.,"p. 5, Table 1, DF2",identity,40.44531
+P06,2606.05144v2,P06-1,DF2 (RCP 29),dec,reported,-8.40297,deg,,Decimal sky position. Table does not specify reference frame.,"p. 5, Table 1, DF2",identity,-8.40297
+P06,2606.05144v2,P06-2,DF4 (RCP 12),ra,reported,39.81271,deg,,Decimal sky position. Table does not specify reference frame.,"p. 5, Table 1, DF4",identity,39.81271
+P06,2606.05144v2,P06-2,DF4 (RCP 12),dec,reported,-8.11597,deg,,Decimal sky position. Table does not specify reference frame.,"p. 5, Table 1, DF4",identity,-8.11597
+P07,2102.04564v1,P07-1,UDG–B1,ra,reported,03 20 21.1,h m s,,Preserve sign of negative zero. Frame not explicit.,"p. 2, Table 1, UDG–B1",15 × (h + m/60 + s/3600),50.08791666666666666666666666
+P07,2102.04564v1,P07-1,UDG–B1,dec,reported,-01 10 12.0,deg arcmin arcsec,,Preserve sign of negative zero. Frame not explicit.,"p. 2, Table 1, UDG–B1",−(|d| + m/60 + s/3600),-1.170000000000000000000000000
+P07,2102.04564v1,P07-1,UDG–B1,distance_mpc,reported,88,Mpc,,Literature value as tabulated,"p. 2, Table 1, UDG–B1",identity,88
+P07,2102.04564v1,P07-1,UDG–B1,effective_radius_kpc,reported,3.7 ± 0.4,kpc,0.4,Literature value as tabulated,"p. 2, Table 1, UDG–B1",identity,3.7
+P07,2102.04564v1,P07-1,UDG–B1,stellar_mass_solar,reported,2.2 ± 0.3,10^8 M_sun,0.3,Literature value as tabulated,"p. 2, Table 1, UDG–B1",100000000,220000000.0
+P07,2102.04564v1,P07-2,SdI–2,ra,reported,11 44 33.8,h m s,,Preserve sign of negative zero. Frame not explicit.,"p. 2, Table 1, SdI–2",15 × (h + m/60 + s/3600),176.1408333333333333333333333
+P07,2102.04564v1,P07-2,SdI–2,dec,reported,-00 52 00.9,deg arcmin arcsec,,Preserve sign of negative zero. Frame not explicit.,"p. 2, Table 1, SdI–2",−(|d| + m/60 + s/3600),-0.8669166666666666666666666667
+P07,2102.04564v1,P07-2,SdI–2,distance_mpc,reported,40 ± 1,Mpc,1,Literature value as tabulated,"p. 2, Table 1, SdI–2",identity,40
+P07,2102.04564v1,P07-2,SdI–2,effective_radius_kpc,reported,1.3 ± 0.1,kpc,0.1,Literature value as tabulated,"p. 2, Table 1, SdI–2",identity,1.3
+P07,2102.04564v1,P07-2,SdI–2,stellar_mass_solar,reported,0.09,10^8 M_sun,,Literature value as tabulated,"p. 2, Table 1, SdI–2",100000000,9000000.00
+H04,2611.35656v1,H04-1,AGC 748816,ra,reported,21.986600,deg,0.000199,HI centroid J2000,p21 Table 2,identity,21.986600
+H04,2611.35656v1,H04-1,AGC 748816,dec,reported,14.502400,deg,0.000222,HI centroid J2000,p21 Table 2,identity,14.502400
+H04,2611.35656v1,H04-1,AGC 748816,distance_mpc,reported,87.2,Mpc,,catalogued distance,p5 Table 1,identity,87.2
+H04,2611.35656v1,H04-1,AGC 748816,effective_radius_kpc,reported,3.4,kpc,,literature radius,p4 classification,identity,3.4
+H04,2611.35656v1,H04-1,AGC 748816,stellar_mass_solar,reported,7.59,log10(M_sun),,log stellar mass,p5 Table 1,10**x,38904514.49942806010937037029
+H04,2611.35656v1,H04-2,AGC 110319,ra,reported,21.319300,deg,0.000264,HI centroid J2000,p21 Table 2,identity,21.319300
+H04,2611.35656v1,H04-2,AGC 110319,dec,reported,14.148200,deg,0.000218,HI centroid J2000,p21 Table 2,identity,14.148200
+H04,2611.35656v1,H04-2,AGC 110319,distance_mpc,reported,69.9,Mpc,,catalogued distance,p5 Table 1,identity,69.9
+H04,2611.35656v1,H04-2,AGC 110319,effective_radius_kpc,reported,2.7,kpc,,literature radius,p4 classification,identity,2.7
+H04,2611.35656v1,H04-2,AGC 110319,stellar_mass_solar,reported,8.50,log10(M_sun),,log stellar mass,p5 Table 1,10**x,316227766.0168379331998893544
+H05,2611.27441v1,H05-1,KiDS_7.98_-33.27,ra,reported,7.9805,deg,,RA,p8 Table 1,identity,7.9805
+H05,2611.27441v1,H05-1,KiDS_7.98_-33.27,dec,reported,-33.2661,deg,,Dec,p8 Table 1,identity,-33.2661
+H05,2611.27441v1,H05-1,KiDS_7.98_-33.27,distance_mpc,reported,25.10,Mpc,,field distance,p8 Table 1,identity,25.10
+H05,2611.27441v1,H05-1,KiDS_7.98_-33.27,effective_radius_kpc,reported,1.86,kpc,,physical radius,p8 Table 1,identity,1.86
+H05,2611.27441v1,H05-1,KiDS_7.98_-33.27,stellar_mass_solar,reported,8.50,log10(M_sun),,log stellar mass,p8 Table 1,10**x,316227766.0168379331998893544
+H05,2611.27441v1,H05-2,KiDS_8.78_-28.05,ra,reported,8.7793,deg,,RA,p8 Table 1,identity,8.7793
+H05,2611.27441v1,H05-2,KiDS_8.78_-28.05,dec,reported,-28.0503,deg,,Dec,p8 Table 1,identity,-28.0503
+H05,2611.27441v1,H05-2,KiDS_8.78_-28.05,distance_mpc,reported,26.40,Mpc,,field distance,p8 Table 1,identity,26.40
+H05,2611.27441v1,H05-2,KiDS_8.78_-28.05,effective_radius_kpc,reported,2.08,kpc,,physical radius,p8 Table 1,identity,2.08
+H05,2611.27441v1,H05-2,KiDS_8.78_-28.05,stellar_mass_solar,reported,7.78,log10(M_sun),,log stellar mass,p8 Table 1,10**x,60255958.60743577469713029657
+H06,2611.14635v2,H06-1,AGC 103435,distance_mpc,reported,28.5,Mpc,3.5,adopted Haynes distance,p5 Table 2 and full text,identity,28.5
+H06,2611.14635v2,H06-2,AGC 114905,distance_mpc,reported,75.7,Mpc,5.2,adopted Haynes distance,p5 Table 2 and full text,identity,75.7
+H09,2611.01653v1,H09-1,Coma-B122,ra,reported,196.09277,deg,,J2000,p3 Table 1,identity,196.09277
+H09,2611.01653v1,H09-1,Coma-B122,dec,reported,28.76435,deg,,J2000,p3 Table 1,identity,28.76435
+H09,2611.01653v1,H09-1,Coma-B122,distance_mpc,reported,100,Mpc,,assumed Coma distance,p3 Table 1,identity,100
+H09,2611.01653v1,H09-1,Coma-B122,effective_radius_kpc,reported,3.20,kpc,0.05,major axis Sersic,p3 Table 1,identity,3.20
+H09,2611.01653v1,H09-1,Coma-B122,stellar_mass_solar,reported,8.02,log10(M_sun),0.10,log stellar mass,p3 Table 1,10**x,104712854.8050899533464502032

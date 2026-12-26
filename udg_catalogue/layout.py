@@ -8,7 +8,7 @@ from sci_etl_core.parsers import PdfPlumberParser
 _CAPTION = re.compile(r"(?:^| {5,})(Table\s+[A-Z]?\.?\d+[.:]\s+)", re.I)
 
 
-def table_blocks(page: str):
+def table_blocks(page: str, *, centered=False):
     lines = page.splitlines()
     for index, line in enumerate(lines):
         match = _CAPTION.search(line)
@@ -17,6 +17,17 @@ def table_blocks(page: str):
         # Narrow tables can occupy the right column alongside unrelated prose.
         start = match.start(1)
         edge = start if start > 45 else 0
+        # A centered full-width caption may start over the middle of a table.
+        if (
+            centered
+            and edge
+            and not line[:edge].strip()
+            and any(
+                re.match(r"^\s*(?:Name|ID)\s{2,}", header, re.I) and header[:edge].strip()
+                for header in lines[index + 1 : index + 5]
+            )
+        ):
+            edge = 0
         caption = line[edge:].strip()
         rows = []
         for following in lines[index + 1 : index + 100]:
@@ -34,11 +45,15 @@ def table_blocks(page: str):
             elif not rows:
                 caption += " " + part
         if rows:
-            yield "[Table layout]\n" + " ".join(caption.split()) + "\n" + "\n".join(rows) + "\n[/Table layout]"
+            yield (
+                "[Table layout]\n" + " ".join(caption.split()) + "\n" + "\n".join(rows) + "\n[/Table layout]"
+            )
 
 
 class LayoutParser(PdfPlumberParser):
     """Use Poppler's reading order and physical layout when available."""
+
+    centered = False
 
     def extract_text(self, content: bytes) -> str:
         def render(*options: str) -> str:
@@ -61,5 +76,11 @@ class LayoutParser(PdfPlumberParser):
         pages = []
         for flow, layout in zip(prose.split("\f"), physical.split("\f"), strict=True):
             if flow.strip():
-                pages.append("\n\n".join([flow.strip(), *table_blocks(layout)]))
+                pages.append("\n\n".join([flow.strip(), *table_blocks(layout, centered=self.centered)]))
         return "\n\n".join(pages)
+
+
+class SurveyLayoutParser(LayoutParser):
+    """Keep left-hand identifiers under centered captions."""
+
+    centered = True

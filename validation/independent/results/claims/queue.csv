@@ -1,0 +1,20 @@
+row,galaxy,field,source,current,unit,alternatives,disposition,reasons
+1,Coma-B122,ra,2611.01653v1,196.09277,deg,0,check lineage,
+1,Coma-B122,dec,2611.01653v1,28.76435,deg,0,check lineage,
+1,Coma-B122,distance_mpc,2611.01653v1,100.0,Mpc,0,hold,assumed origin
+1,Coma-B122,effective_radius_kpc,2611.01653v1,3.2,kpc,0,hold,verify error in original units
+1,Coma-B122,stellar_mass_solar,2611.01653v1,104712854.8,M_sun,0,hold,verify error in original units
+2,AGC 110319,ra,2611.35656v1,21.3193,deg,0,hold,verify error in original units
+2,AGC 110319,dec,2611.35656v1,14.1482,deg,0,hold,verify error in original units
+2,AGC 110319,distance_mpc,2611.35656v1,69.9,Mpc,0,hold,assumed origin | verify error in original units
+2,AGC 110319,effective_radius_kpc,2611.35656v1,2.7,kpc,0,hold,assumed origin
+2,AGC 110319,stellar_mass_solar,2611.35656v1,316227766.0168379,M_sun,0,hold,verify error in original units
+3,AGC 748816,ra,2611.35656v1,21.9866,deg,0,hold,verify error in original units
+3,AGC 748816,dec,2611.35656v1,14.5024,deg,0,hold,verify error in original units
+3,AGC 748816,distance_mpc,2611.35656v1,87.2,Mpc,0,hold,assumed origin | verify error in original units
+3,AGC 748816,effective_radius_kpc,2611.35656v1,3.4,kpc,0,hold,assumed origin
+3,AGC 748816,stellar_mass_solar,2611.35656v1,39000000.0,M_sun,0,hold,missing span
+4,AGC 114905,distance_mpc,2610.39431v1,76.0,Mpc,0,hold,verify error in original units
+5,NGC 1052-DF2,distance_mpc,2610.07467v1,13.0,Mpc,3,hold,disagreement | unknown origin
+6,NGC 1052-DF4,distance_mpc,2610.07467v1,13.0,Mpc,1,hold,disagreement | unknown origin
+7,NGC 1052-DF7,stellar_mass_solar,2610.07467v1,10471285.48,M_sun,0,check lineage,

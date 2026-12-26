@@ -1,0 +1,24 @@
+row,galaxy,field,source,raw_row,value,unit,selected,origin,status,location,original,original_unit,conversion,method,band,aperture,raw_error,minus,plus,error_unit,check
+1,Coma-B122,ra,2611.01653v1,3,196.09277,deg,True,observed,located,Table 1,196.09277,deg,identity,,,,,,,,review
+1,Coma-B122,dec,2611.01653v1,3,28.76435,deg,True,observed,located,Table 1,28.76435,deg,identity,,,,,,,,review
+1,Coma-B122,distance_mpc,2611.01653v1,3,100.0,Mpc,True,assumed,located,Table 1; Section 2.1,100,Mpc,identity,,,,,,,,review
+1,Coma-B122,effective_radius_kpc,2611.01653v1,3,3.2,kpc,True,fitted,located,Table 1,3.20,kpc,identity,GALFIT Sérsic profile,g,major axis,± 0.05,,,,review
+1,Coma-B122,stellar_mass_solar,2611.01653v1,3,104712854.8,M_sun,True,derived,located,Table 1,8.02,log10(M*/Msun),10^8.02,pPXF SSP fitting,g,,± 0.10,,,,review
+2,AGC 110319,ra,2611.35656v1,2,21.3193,deg,True,observed,located,"Table 2, AGC 110319 row",21.319300,deg,identity,H I flux-weighted centroid,H I 21 cm,,±0.000264,,,,review
+2,AGC 110319,dec,2611.35656v1,2,14.1482,deg,True,observed,located,"Table 2, AGC 110319 row",14.148200,deg,identity,H I flux-weighted centroid,H I 21 cm,,±0.000218,,,,review
+2,AGC 110319,distance_mpc,2611.35656v1,2,69.9,Mpc,True,assumed,located,"Table 1, AGC 110319 row",69.9,Mpc,identity,ALFALFA distance,,,±2.3,,,,review
+2,AGC 110319,effective_radius_kpc,2611.35656v1,2,2.7,kpc,True,assumed,located,Section 2.1,2.7,kpc,identity,published photometric analysis,g,,,,,,review
+2,AGC 110319,stellar_mass_solar,2611.35656v1,2,316227766.0168379,M_sun,True,derived,located,"Table 1, AGC 110319 row",8.50,log10(M*/Msun),10^x,MLCR,"g, r",,±0.04,,,,review
+3,AGC 748816,ra,2611.35656v1,1,21.9866,deg,True,observed,located,"Table 2, AGC 748816 row",21.986600,deg,identity,H I flux-weighted centroid,H I 21 cm,,±0.000199,,,,review
+3,AGC 748816,dec,2611.35656v1,1,14.5024,deg,True,observed,located,"Table 2, AGC 748816 row",14.502400,deg,identity,H I flux-weighted centroid,H I 21 cm,,±0.000222,,,,review
+3,AGC 748816,distance_mpc,2611.35656v1,1,87.2,Mpc,True,assumed,located,"Table 1, AGC 748816 row",87.2,Mpc,identity,ALFALFA distance,,,±2.2,,,,review
+3,AGC 748816,effective_radius_kpc,2611.35656v1,1,3.4,kpc,True,assumed,located,Section 2.1,3.4,kpc,identity,published photometric analysis,g,,,,,,review
+3,AGC 748816,stellar_mass_solar,2611.35656v1,1,39000000.0,M_sun,True,derived,unlocated,"Section 3.3.1, AGC 748816",3.9× 107,M⊙,identity,MLCR,"g, r",,,,,,review
+4,AGC 114905,distance_mpc,2610.39431v1,4,76.0,Mpc,True,observed,located,Introduction,76 ± 5,Mpc,identity,,,,± 5,,,,review
+5,NGC 1052-DF2,distance_mpc,2610.07467v1,5,13.0,Mpc,True,unknown,located,Section 1 Introduction,13,Mpc,identity,,,,,,,,review
+5,NGC 1052-DF2,distance_mpc,2610.07467v1,6,21.7,Mpc,False,observed,unlocated,Section 1 Introduction,21.7,Mpc,identity,tip of the red giant branch (TRGB),,,± 1.2 Mpc,,,,review
+5,NGC 1052-DF2,distance_mpc,2610.07467v1,7,16.2,Mpc,False,derived,located,Section 1 Introduction,16.2,Mpc,identity,GC scaling relation,,,± 1.3 (stat.) ± 1.7 (sys.) Mpc,,,,review
+5,NGC 1052-DF2,distance_mpc,2610.07467v1,8,19.1,Mpc,False,derived,located,Section 1 Introduction,19.1,Mpc,identity,similar recent analysis,,,± 4.3 Mpc,4.3,4.3,Mpc,literal expression
+6,NGC 1052-DF4,distance_mpc,2610.07467v1,9,13.0,Mpc,True,unknown,located,Section 1 Introduction,13,Mpc,identity,,,,,,,,review
+6,NGC 1052-DF4,distance_mpc,2610.07467v1,10,20.0,Mpc,False,observed,located,Section 1 Introduction,20.0,Mpc,identity,tip of the red giant branch (TRGB),,,± 1.6 Mpc,1.6,1.6,Mpc,literal expression
+7,NGC 1052-DF7,stellar_mass_solar,2610.07467v1,11,10471285.48,M_sun,True,fitted,located,Section 4.3.2 Baryonic Budget,7.02,log(M*/Msun),10^x,SED fitting,,,,,,,review

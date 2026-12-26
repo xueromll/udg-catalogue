@@ -1,0 +1,8 @@
+field,tp,fp,fn,precision,recall,precision_papers,precision_valid_draws,precision_low,precision_high,recall_papers,recall_valid_draws,recall_low,recall_high
+all,15,0,12,1.0,0.5555555555555556,2,4691,1.0,1.0,4,5000,0.0,1.0
+ra,3,0,2,1.0,0.6,2,4691,1.0,1.0,3,4986,0.0,1.0
+dec,3,0,2,1.0,0.6,2,4691,1.0,1.0,3,4986,0.0,1.0
+distance_mpc,3,0,4,1.0,0.42857142857142855,2,4691,1.0,1.0,4,5000,0.0,1.0
+effective_radius_kpc,3,0,2,1.0,0.6,2,4691,1.0,1.0,3,4986,0.0,1.0
+stellar_mass_solar,3,0,2,1.0,0.6,2,4691,1.0,1.0,3,4986,0.0,1.0
+dark_matter_fraction,0,0,0,,,0,0,,,0,0,,

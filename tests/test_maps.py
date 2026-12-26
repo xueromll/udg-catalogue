@@ -1,7 +1,6 @@
 import numpy as np
 import pandas as pd
 import pytest
-
 from udg_catalogue.maps import (
     DARK_MATTER_COLOR_COLUMN,
     HOVER_COLUMNS,
@@ -33,13 +32,15 @@ def test_prepare_map_frame_positions_sizes_and_hover_text():
     frame = prepare_map_frame(sample_catalogue())
 
     assert frame["galaxy_name"].tolist() == ["A", "B"]
-    np.testing.assert_allclose(frame[["x", "y", "z"]].to_numpy(), [[2.0, 0.0, 0.0], [0.0, 3.0, 0.0]], atol=1e-12)
+    np.testing.assert_allclose(
+        frame[["x", "y", "z"]].to_numpy(), [[2.0, 0.0, 0.0], [0.0, 3.0, 0.0]], atol=1e-12
+    )
     first, second = frame.iloc[0], frame.iloc[1]
     assert first["size_visual"] == 10.0
     assert second["size_visual"] == 5.0
     assert first["dark_matter_fraction"] == 1.0
     assert first[DARK_MATTER_COLOR_COLUMN] == 1.0
-    assert second[DARK_MATTER_COLOR_COLUMN] == 0.0
+    assert pd.isna(second[DARK_MATTER_COLOR_COLUMN])
     assert [first[column] for column in HOVER_COLUMNS] == [
         "Pisces",
         "Cluster #3",
@@ -79,7 +80,7 @@ def test_build_3d_figure_carries_hover_template_and_point_count():
 
     assert figure.layout.title.text == "3D Distribution of Ultra-Diffuse Galaxies (N = 2)"
     assert figure.data[0].hovertemplate.startswith("<b>%{hovertext}</b>")
-    assert len(figure.data[0].x) == 2
+    assert sum(len(t.x) for t in figure.data) == 2
 
 
 def test_write_3d_map_writes_html_only_when_galaxies_are_located(tmp_path):
@@ -104,3 +105,40 @@ def test_write_3d_map_writes_html_only_when_galaxies_are_located(tmp_path):
 )
 def test_cluster_label(cluster_id, expected):
     assert cluster_label(cluster_id) == expected
+
+
+def test_map_distinguishes_missing_from_reported_zero_even_after_restyle():
+    from udg_catalogue.ui.charts import restyle_map
+    from udg_catalogue.ui.tokens import MUTED
+
+    catalogue = sample_catalogue().assign(dark_matter_fraction=[0.0, np.nan, 0.5])
+    frame = prepare_map_frame(catalogue)
+    figure = build_3d_figure(frame)
+    assert figure.layout.scene.xaxis.title.text == "X [√Mpc]"
+    measured, missing = figure.data
+    assert list(measured.marker.color) == [0.0]
+    assert list(measured.hovertext) == ["A"]
+    assert list(missing.hovertext) == ["B"]
+    assert missing.marker.coloraxis is None
+    assert missing.showlegend
+    restyle_map(figure)
+    assert len(figure.data) == 2 and missing.marker.color == MUTED
+
+
+def test_linear_keeps_true_distances_and_axis_ratio():
+    from udg_catalogue.ui.charts import restyle_map
+
+    catalogue = sample_catalogue().assign(distance_mpc=[4.0, 1500.0, 12.0])
+    frame = prepare_map_frame(catalogue, linear=True)
+    fig = restyle_map(build_3d_figure(frame), compress=False)
+    assert fig.layout.scene.aspectmode == "data"
+    assert fig.layout.scene.xaxis.title.text == "X [Mpc]"
+    radii = [np.linalg.norm(p) for trace in fig.data for p in zip(trace.x, trace.y, trace.z)]
+    assert radii == pytest.approx([4, 1500])
+
+
+def test_map_with_no_fractions():
+    frame = prepare_map_frame(sample_catalogue().drop(columns="dark_matter_fraction"))
+    fig = build_3d_figure(frame)
+    assert len(fig.data[-1].x) == len(frame)
+    assert fig.data[-1].name == "no value"

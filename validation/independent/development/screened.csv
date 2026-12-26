@@ -1,0 +1,20 @@
+catalogue_row,galaxy_name,field,unit,record_id,raw_row,origin,decision,reasons,value
+1,Coma-B122,ra,deg,2611.01653v1,3,observed,provisional,,196.09277
+1,Coma-B122,dec,deg,2611.01653v1,3,observed,provisional,,28.76435
+1,Coma-B122,distance_mpc,Mpc,2611.01653v1,3,assumed,hold,assumed-origin,
+1,Coma-B122,effective_radius_kpc,kpc,2611.01653v1,3,fitted,provisional,,3.2
+1,Coma-B122,stellar_mass_solar,M_sun,2611.01653v1,3,derived,provisional,,104712854.8
+2,AGC 110319,ra,deg,2611.35656v1,2,observed,hold,unverified-uncertainty,
+2,AGC 110319,dec,deg,2611.35656v1,2,observed,hold,unverified-uncertainty,
+2,AGC 110319,distance_mpc,Mpc,2611.35656v1,2,assumed,hold,assumed-origin | unverified-uncertainty,
+2,AGC 110319,effective_radius_kpc,kpc,2611.35656v1,2,assumed,hold,assumed-origin,
+2,AGC 110319,stellar_mass_solar,M_sun,2611.35656v1,2,derived,hold,unverified-uncertainty,
+3,AGC 748816,ra,deg,2611.35656v1,1,observed,hold,unverified-uncertainty,
+3,AGC 748816,dec,deg,2611.35656v1,1,observed,hold,unverified-uncertainty,
+3,AGC 748816,distance_mpc,Mpc,2611.35656v1,1,assumed,hold,assumed-origin | unverified-uncertainty,
+3,AGC 748816,effective_radius_kpc,kpc,2611.35656v1,1,assumed,hold,assumed-origin,
+3,AGC 748816,stellar_mass_solar,M_sun,2611.35656v1,1,derived,hold,unverified-evidence,
+4,AGC 114905,distance_mpc,Mpc,2610.39431v1,4,observed,hold,unverified-uncertainty,
+5,NGC 1052-DF2,distance_mpc,Mpc,2610.07467v1,5,unknown,hold,conflicting-values | unknown-origin,
+6,NGC 1052-DF4,distance_mpc,Mpc,2610.07467v1,9,unknown,hold,conflicting-values | unknown-origin,
+7,NGC 1052-DF7,stellar_mass_solar,M_sun,2610.07467v1,11,fitted,provisional,,10471285.48

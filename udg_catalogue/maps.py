@@ -8,13 +8,14 @@ import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-
 from udg_catalogue.astrometry import UNKNOWN_CONSTELLATION, cartesian_coordinates
 from udg_catalogue.config import KEY_COLUMN
 
 SPATIAL_COLUMNS: tuple[str, ...] = ("ra", "dec", "distance_mpc")
 DARK_MATTER_COLOR_COLUMN = "dark_matter_color"
 MISSING_VALUE = "N/A"
+NO_VALUE = "no value"
+_POINT_FIELDS = ("x", "y", "z", "text", "hovertext", "ids", "customdata")
 HOVER_COLUMNS: tuple[str, ...] = (
     "hover_constellation",
     "hover_cluster",
@@ -59,7 +60,7 @@ def cluster_label(cluster_id: Any) -> str:
     return f"Cluster #{int(cluster_id)}"
 
 
-def prepare_map_frame(catalogue: pd.DataFrame) -> pd.DataFrame:
+def prepare_map_frame(catalogue: pd.DataFrame, *, linear=False) -> pd.DataFrame:
     if not set(SPATIAL_COLUMNS).issubset(catalogue.columns):
         return catalogue.iloc[0:0].copy()
     frame = catalogue.copy()
@@ -72,13 +73,17 @@ def prepare_map_frame(catalogue: pd.DataFrame) -> pd.DataFrame:
 
     dark_matter = _numeric(frame, "dark_matter_fraction").clip(0.0, 1.0)
     frame["dark_matter_fraction"] = dark_matter
-    frame[DARK_MATTER_COLOR_COLUMN] = dark_matter.fillna(0.0)
+    frame[DARK_MATTER_COLOR_COLUMN] = dark_matter
 
-    positions = cartesian_coordinates(frame["ra"], frame["dec"], np.sqrt(frame["distance_mpc"]))
+    radius = frame["distance_mpc"] if linear else np.sqrt(frame["distance_mpc"])
+    frame.attrs["linear"] = linear
+    positions = cartesian_coordinates(frame["ra"], frame["dec"], radius)
     frame["x"], frame["y"], frame["z"] = positions[:, 0], positions[:, 1], positions[:, 2]
     frame["size_visual"] = np.sqrt(_numeric(frame, "effective_radius_kpc").fillna(1.0).clip(lower=0.0)) * 5
 
-    frame["hover_constellation"] = _column(frame, "constellation", UNKNOWN_CONSTELLATION).fillna(UNKNOWN_CONSTELLATION)
+    frame["hover_constellation"] = _column(frame, "constellation", UNKNOWN_CONSTELLATION).fillna(
+        UNKNOWN_CONSTELLATION
+    )
     frame["hover_cluster"] = _column(frame, "cluster_id", -1).map(cluster_label)
     frame["hover_completeness"] = _formatted(_numeric(frame, "completeness_pct"), "{:.1f}%")
     frame["hover_ra"] = _formatted(frame["ra"], "{:.4f}°")
@@ -88,6 +93,34 @@ def prepare_map_frame(catalogue: pd.DataFrame) -> pd.DataFrame:
     frame["hover_mass"] = _formatted(_numeric(frame, "stellar_mass_solar"), "{:.2e} M☉")
     frame["hover_dark_matter"] = _formatted(dark_matter, "{:.1f}%", scale=100.0)
     return frame
+
+
+def split_missing(trace: go.Scatter3d, colour_missing: str = "#8996A6") -> go.Scatter3d | None:
+    """Move the points whose measure is missing out of ``trace`` into a grey ``no value`` trace, or ``None`` if none is.
+
+    A missing measure must not be drawn as the lowest value of the scale: on a
+    dark-matter fraction map most galaxies have no fraction at all.
+    """
+    colour = np.asarray(trace.marker.color, dtype=float)
+    missing = np.isnan(colour)
+    if not missing.any():
+        return None
+    payload = trace.to_plotly_json()
+    payload.pop("type", None)
+    grey = go.Scatter3d(payload)
+    keep = ~missing
+    for field in _POINT_FIELDS:
+        values = getattr(trace, field)
+        if values is not None:
+            setattr(grey, field, np.asarray(values)[missing])
+            setattr(trace, field, np.asarray(values)[keep])
+    if trace.marker.size is not None and np.ndim(trace.marker.size) == 1:
+        grey.marker.size = np.asarray(trace.marker.size)[missing]
+        trace.marker.size = np.asarray(trace.marker.size)[keep]
+    trace.marker.color = colour[keep]
+    grey.marker.update(color=colour_missing, coloraxis=None, colorscale=None, showscale=False)
+    grey.update(name=NO_VALUE, legendgroup=NO_VALUE, showlegend=True)
+    return grey
 
 
 def build_3d_figure(
@@ -115,16 +148,20 @@ def build_3d_figure(
         marker={"sizemode": "diameter", "sizeref": 1, "sizemin": 3},
         hovertemplate=HOVER_TEMPLATE,
     )
+    for trace in list(figure.data):
+        if not isinstance(trace.marker.color, str) and (grey := split_missing(trace)) is not None:
+            figure.add_trace(grey)
+    unit = "Mpc" if map_frame.attrs.get("linear") else "√Mpc"
     figure.update_layout(
         template="plotly_dark",
         paper_bgcolor="#0b0f19",
         plot_bgcolor="#0b0f19",
         scene={
-            "xaxis": {"gridcolor": GRID_COLOR, "title": "X Position [Mpc]"},
-            "yaxis": {"gridcolor": GRID_COLOR, "title": "Y Position [Mpc]"},
-            "zaxis": {"gridcolor": GRID_COLOR, "title": "Z Position [Mpc]"},
+            "xaxis": {"gridcolor": GRID_COLOR, "title": f"X [{unit}]"},
+            "yaxis": {"gridcolor": GRID_COLOR, "title": f"Y [{unit}]"},
+            "zaxis": {"gridcolor": GRID_COLOR, "title": f"Z [{unit}]"},
             "bgcolor": "#0a0f1e",
-            "aspectmode": "cube",
+            "aspectmode": "data" if map_frame.attrs.get("linear") else "cube",
         },
         margin={"l": 0, "r": 0, "b": 0, "t": 50},
     )

@@ -1,0 +1,2 @@
+galaxy,field,first,second,value1,value2,absolute_difference,action
+AGC 114905,distance_mpc,P03-1,H06-2,76,75.7,0.3,"check identity, methods and shared inputs before combining"
